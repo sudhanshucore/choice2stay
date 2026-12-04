@@ -1,15 +1,25 @@
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { HOTELS } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Corporate Events", href: "/corporate-events" },
+];
 
 export const metadata = pageMetadata({
   path: "/corporate-events",
   title: "Corporate Event Venues & Team Retreats",
   description:
     "Find meeting rooms, conference venues and team offsites with Choice2stayhotels in Noida, Jim Corbett, Jaipur, Rishikesh and Kasauli.",
+  image: {
+    url: MEDIA.executiveConference,
+    alt: "Executive boardroom and conference lounge at Choice2stayhotels",
+  },
 });
 
 const MICE_PILLARS = [
@@ -36,6 +46,7 @@ const MICE_PILLARS = [
 export default function CorporateEventsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero
         eyebrow="MICE & EXECUTIVE RETREATS"
         title="Where perspective meets"

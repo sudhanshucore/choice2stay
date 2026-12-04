@@ -1,15 +1,25 @@
 import { Phone, Mail, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
+import { JsonLd } from "@/components/JsonLd";
 import { RESERVATIONS_DESK } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Booking", href: "/booking" },
+];
 
 export const metadata = pageMetadata({
   path: "/booking",
   title: "Hotel Reservations & Booking Enquiries",
   description:
     "Plan a stay with Choice2stayhotels. Choose an Indian destination, property, room category and travel dates for your booking enquiry.",
+  image: {
+    url: MEDIA.suiteReflectionPool,
+    alt: "Luxury suite reflection pool at Choice2stayhotels",
+  },
 });
 
 interface BookingPageProps {
@@ -28,6 +38,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero
         eyebrow="RESERVATIONS & AVAILABILITY"
         title="Reserve your"
@@ -35,7 +46,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
         subtitle="Confirm availability, bespoke room requests, airport transfers, or seasonal privileges directly with the Choice2stayhotels reservations desk."
         image={MEDIA.suiteReflectionPool}
         imageAlt="Luxury suite reflection pool at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Booking", href: "/booking" }]}
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="bg-[#F2EDE4] py-20 lg:py-28">

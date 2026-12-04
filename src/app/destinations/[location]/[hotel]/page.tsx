@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { destinationPath, hotelPath, SITE_ORIGIN } from "@/config/site";
 import { HOTELS, getHotelBySlug, getHotelsByLocation } from "@/data/hotels";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 interface HotelPageProps {
   params: Promise<{ location: string; hotel: string }>;
@@ -36,6 +36,17 @@ export async function generateMetadata({
     path: hotelPath(property.locationSlug, property.slug),
     title: `${property.name}, ${property.locationName}`,
     description: `${property.tagline} Explore rooms, dining and event spaces at ${property.name}.`,
+    image: {
+      url: property.heroImage,
+      alt: `${property.name} in ${property.locationName}`,
+    },
+    keywords: [
+      property.name,
+      `${property.name} ${property.locationName}`,
+      `luxury hotel in ${property.locationName}`,
+      `resort in ${property.locationName}`,
+      "Choice2stayhotels",
+    ],
   });
 }
 
@@ -49,20 +60,46 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
   const siblingHotels = getHotelsByLocation(location).filter(
     (h) => h.slug !== property.slug
   );
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Destinations", href: "/destinations" },
+    { label: property.locationName, href: destinationPath(property.locationSlug) },
+    { label: property.name, href: path },
+  ];
 
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Hotel",
-          "@id": `${url}#hotel`,
-          name: property.name,
-          url,
-          description: property.tagline,
-          address: property.address,
-          telephone: property.phone,
-          email: property.email,
+          "@graph": [
+            {
+              "@type": "Hotel",
+              "@id": `${url}#hotel`,
+              name: property.name,
+              url,
+              description: property.tagline,
+              image: [property.heroImage, property.storyImage],
+              priceRange: property.startingTariff,
+              checkinTime: property.checkIn,
+              checkoutTime: property.checkOut,
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: property.address,
+                addressLocality: property.locationName,
+                addressCountry: "IN",
+              },
+              telephone: property.phone,
+              email: property.email,
+              amenityFeature: property.amenitiesList.map((amenity) => ({
+                "@type": "LocationFeatureSpecification",
+                name: amenity,
+                value: true,
+              })),
+            },
+            { ...breadcrumbJsonLd(breadcrumbs), "@context": undefined },
+            { ...faqJsonLd(property.faqs), "@context": undefined },
+          ],
         }}
       />
       <PageHero
@@ -71,12 +108,7 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
         subtitle={property.tagline}
         image={property.heroImage}
         imageAlt={`${property.name} in ${property.locationName}`}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Destinations", href: "/destinations" },
-          { label: property.locationName, href: destinationPath(property.locationSlug) },
-          { label: property.name, href: path },
-        ]}
+        breadcrumbs={breadcrumbs}
         ctaLabel="RESERVE YOUR STAY"
         ctaHref={`/booking?location=${property.locationSlug}&hotel=${property.slug}`}
       />

@@ -2,22 +2,52 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { UpcomingSection } from "@/components/UpcomingSection";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { destinationPath, SITE_ORIGIN } from "@/config/site";
 import { ACTIVE_LOCATIONS } from "@/data/locations";
 import { getHotelsByLocation } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Destinations", href: "/destinations" },
+];
 
 export const metadata = pageMetadata({
   path: "/destinations",
   title: "Hotel & Resort Destinations Across India",
   description:
     "Explore Choice2stayhotels properties in Noida, Jim Corbett, Rishikesh, Kasauli, Kasol, Udaipur and Kukas near Jaipur. Compare destinations and stays.",
+  image: {
+    url: MEDIA.horizonRoadJourney,
+    alt: "Curated Indian luxury destinations across Choice2stayhotels",
+  },
 });
 
 export default function DestinationsPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { ...breadcrumbJsonLd(breadcrumbs), "@context": undefined },
+            {
+              "@type": "ItemList",
+              name: "Choice2stayhotels Active Destinations in India",
+              numberOfItems: ACTIVE_LOCATIONS.length,
+              itemListElement: ACTIVE_LOCATIONS.map((loc, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: loc.name,
+                url: new URL(destinationPath(loc.slug), SITE_ORIGIN).href,
+              })),
+            },
+          ],
+        }}
+      />
       <PageHero
         eyebrow="CURATED PORTFOLIO · 07 DESTINATIONS"
         title="Destinations shaped by"
@@ -25,7 +55,7 @@ export default function DestinationsPage() {
         subtitle="From Himalayan valleys and sacred riverfronts to Mewari hilltop palaces and vibrant NCR executive enclaves — discover where Choice2stayhotels welcomes guests today."
         image={MEDIA.horizonRoadJourney}
         imageAlt="Curated Indian luxury destinations across Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Destinations", href: "/destinations" }]}
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="bg-[#FAF8F5] py-20 lg:py-28">

@@ -1,42 +1,111 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
+import type { EditorialFaq } from "@/types/hospitality";
 
-const socialImage = {
+export const DEFAULT_SOCIAL_IMAGE = {
   url: new URL("/opengraph-image.png", SITE_ORIGIN).href,
   type: "image/png",
   width: 1200,
   height: 630,
-  alt: "Choice2stayhotels, Luxury Hotels & Resorts in India, beside an illustrated Indian resort courtyard at dusk",
+  alt: "Choice2stayhotels — Luxury Hotels & Resorts Across India",
 };
+
+export interface OgImageInput {
+  url: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  type?: string;
+}
 
 interface PageMetadata {
   path: string;
   title: string;
   description: string;
+  image?: OgImageInput;
+  keywords?: string[];
+  noIndex?: boolean;
 }
 
-export function pageMetadata({ path, title, description }: PageMetadata): Metadata {
+function formatSocialTitle(title: string): string {
+  return title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+}
+
+export function pageMetadata({
+  path,
+  title,
+  description,
+  image,
+  keywords,
+  noIndex = false,
+}: PageMetadata): Metadata {
   const url = new URL(path, SITE_ORIGIN).href;
+  const socialTitle = formatSocialTitle(title);
+  const ogImage = image
+    ? {
+        url: image.url,
+        width: image.width ?? 1200,
+        height: image.height ?? 630,
+        alt: image.alt,
+        ...(image.type ? { type: image.type } : {}),
+      }
+    : DEFAULT_SOCIAL_IMAGE;
 
   return {
     title,
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: url },
-    robots: { "max-image-preview": "large" },
+    robots: noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true, "max-image-preview": "large" },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: "en_IN",
       url,
-      title,
+      title: socialTitle,
       description,
-      images: [socialImage],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
-      images: [socialImage],
+      images: [ogImage],
     },
+  };
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.label,
+      item: new URL(item.href, SITE_ORIGIN).href,
+    })),
+  };
+}
+
+export function faqJsonLd(faqs: EditorialFaq[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 }

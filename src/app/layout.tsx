@@ -9,6 +9,7 @@ import { Preloader } from "@/components/Preloader";
 import { BackToTop } from "@/components/BackToTop";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
+import { DEFAULT_SOCIAL_IMAGE } from "@/lib/seo";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -35,8 +36,38 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: SITE_NAME,
+    default: `${SITE_NAME} | Luxury Hotels & Resorts in India`,
     template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    "Discover 11 luxury hotels and resorts across India, from Jim Corbett and Rishikesh to Udaipur, Jaipur, Kasauli, Kasol, and Noida.",
+  keywords: [
+    "Choice2stayhotels",
+    "luxury hotels India",
+    "luxury resorts India",
+    "Jim Corbett resorts",
+    "Rishikesh resorts",
+    "Udaipur palace hotels",
+    "Jaipur heritage resorts",
+    "destination weddings India",
+    "corporate retreats India",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    url: SITE_ORIGIN,
+    title: `${SITE_NAME} | Luxury Hotels & Resorts in India`,
+    description:
+      "Discover 11 luxury hotels and resorts across India, from Jim Corbett and Rishikesh to Udaipur, Jaipur, Kasauli, Kasol, and Noida.",
+    images: [DEFAULT_SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} | Luxury Hotels & Resorts in India`,
+    description:
+      "Discover 11 luxury hotels and resorts across India, from Jim Corbett and Rishikesh to Udaipur, Jaipur, Kasauli, Kasol, and Noida.",
+    images: [DEFAULT_SOCIAL_IMAGE],
   },
 };
 

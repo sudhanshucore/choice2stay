@@ -1,17 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { ACTIVE_LOCATIONS, UPCOMING_DESTINATIONS } from "@/data/locations";
 import { HOTELS } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+
+const breadcrumbs = [
+  { label: "Home", href: "/" },
+  { label: "Our Story", href: "/about" },
+];
 
 export const metadata = pageMetadata({
   path: "/about",
   title: "Our Story & Hotel Collection",
   description:
     "Meet Choice2stayhotels and explore the story behind its collection of 11 Indian hotels and resorts, from forest lodges to heritage palaces.",
+  image: {
+    url: MEDIA.marbleLobbyLounge,
+    alt: "Architectural interior at Choice2stayhotels",
+  },
 });
 
 const PHILOSOPHY_PRINCIPLES = [
@@ -44,6 +54,7 @@ const PHILOSOPHY_PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero
         eyebrow="OUR PHILOSOPHY · CHOICE2STAYHOTELS"
         title="Hospitality shaped by"
@@ -51,7 +62,7 @@ export default function AboutPage() {
         subtitle="Born from a love for India's diverse landscapes, Choice2stayhotels gathers distinct wilderness resorts, palace stays, alpine retreats, and urban sanctuaries under one thoughtful standard."
         image={MEDIA.marbleLobbyLounge}
         imageAlt="Architectural interior at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Story", href: "/about" }]}
+        breadcrumbs={breadcrumbs}
       />
 
       {/* Footprint Metrics Band */}
