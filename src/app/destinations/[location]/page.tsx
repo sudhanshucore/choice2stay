@@ -6,11 +6,12 @@ import { Calendar, Train } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { destinationPath } from "@/config/site";
+import { destinationPath, hotelPath, SITE_ORIGIN } from "@/config/site";
 import { ACTIVE_LOCATIONS, getLocationBySlug } from "@/data/locations";
 import { getHotelsByLocation } from "@/data/hotels";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 interface LocationPageProps {
   params: Promise<{ location: string }>;
@@ -35,6 +36,17 @@ export async function generateMetadata({
     path: destinationPath(loc.slug),
     title: `Luxury Hotels & Resorts in ${loc.name}`,
     description: `${loc.tagline} Explore stays and travel experiences in ${loc.name}, ${loc.region}.`,
+    image: {
+      url: loc.heroImage,
+      alt: `${loc.name}, ${loc.region} — Choice2stayhotels`,
+    },
+    keywords: [
+      `hotels in ${loc.name}`,
+      `resorts in ${loc.name}`,
+      `luxury stays ${loc.name}`,
+      loc.region,
+      "Choice2stayhotels",
+    ],
   });
 }
 
@@ -44,9 +56,34 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
   if (!loc) notFound();
 
   const hotels = getHotelsByLocation(loc.slug);
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "Destinations", href: "/destinations" },
+    { label: loc.name, href: destinationPath(loc.slug) },
+  ];
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            { ...breadcrumbJsonLd(breadcrumbs), "@context": undefined },
+            { ...faqJsonLd(loc.faqs), "@context": undefined },
+            {
+              "@type": "ItemList",
+              name: `Luxury Hotels & Resorts in ${loc.name}`,
+              numberOfItems: hotels.length,
+              itemListElement: hotels.map((h, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: h.name,
+                url: new URL(hotelPath(h.locationSlug, h.slug), SITE_ORIGIN).href,
+              })),
+            },
+          ],
+        }}
+      />
       <PageHero
         eyebrow={loc.eyebrow}
         title={loc.headline}
@@ -54,11 +91,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         subtitle={loc.intro}
         image={loc.heroImage}
         imageAlt={`${loc.name} luxury hospitality destination`}
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Destinations", href: "/destinations" },
-          { label: loc.name, href: destinationPath(loc.slug) },
-        ]}
+        breadcrumbs={breadcrumbs}
         ctaLabel={`BOOK IN ${loc.name.toUpperCase()}`}
         ctaHref={`/booking?location=${loc.slug}`}
       />

@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
 import { HOMEPAGE_FAQS, RESERVATIONS_DESK } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
-import { pageMetadata } from "@/lib/seo";
+import { DEFAULT_SOCIAL_IMAGE, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { GalleryPhoto } from "@/types/hospitality";
 
 const homeUrl = `${SITE_ORIGIN}/`;
@@ -150,13 +150,19 @@ export default function HomePage() {
               "@id": `${homeUrl}#organization`,
               name: SITE_NAME,
               url: homeUrl,
+              logo: DEFAULT_SOCIAL_IMAGE.url,
               description,
+              areaServed: "India",
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "reservations",
                 telephone: RESERVATIONS_DESK.phone,
                 email: RESERVATIONS_DESK.email,
               },
+            },
+            {
+              ...faqJsonLd(HOMEPAGE_FAQS),
+              "@context": undefined,
             },
           ],
         }}
