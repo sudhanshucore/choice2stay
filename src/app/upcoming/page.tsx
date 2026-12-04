@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { UPCOMING_DESTINATIONS } from "@/data/locations";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Upcoming Locations (11 New Havens)",
+export const metadata = pageMetadata({
+  path: "/upcoming",
+  title: "Upcoming Hotel & Resort Destinations",
   description:
-    "Preview Choice2stayhotels' 11 upcoming luxury hotels and resorts in Goa, Delhi, Gurgaon, Lucknow, Lansdowne, Nainital, Mussoorie, Sariska, Jaipur, Pushkar, and Jodhpur.",
-};
+    "Preview 11 upcoming Choice2stayhotels destinations, including Goa, Delhi, Nainital, Jaipur and Jodhpur. Explore planned stays and experiences.",
+});
 
 export default function UpcomingPage() {
   return (
@@ -22,7 +23,7 @@ export default function UpcomingPage() {
         subtitle="From Konkan coast sunset decks and Garhwal mist ridges to heritage Marwar sandstone estates — explore Choice2stayhotels' expanding hospitality horizon."
         image={MEDIA.tropicalVillaPool}
         imageAlt="Upcoming coastal and heritage luxury retreats by Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Upcoming" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Upcoming", href: "/upcoming" }]}
       />
 
       <section className="border-b border-[rgba(26,26,26,0.12)] bg-[#FAF8F5] py-20 lg:py-28">

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -7,12 +6,14 @@ import { Reveal } from "@/components/Reveal";
 import { ACTIVE_LOCATIONS } from "@/data/locations";
 import { getHotelsByLocation } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Destinations & Collection",
+export const metadata = pageMetadata({
+  path: "/destinations",
+  title: "Hotel & Resort Destinations Across India",
   description:
-    "Explore all 7 active destinations across Noida, Jim Corbett, Rishikesh, Kasauli, Kasol, Udaipur, and Kukas - Jaipur plus 11 upcoming sanctuaries.",
-};
+    "Explore Choice2stayhotels properties in Noida, Jim Corbett, Rishikesh, Kasauli, Kasol, Udaipur and Kukas near Jaipur. Compare destinations and stays.",
+});
 
 export default function DestinationsPage() {
   return (
@@ -24,7 +25,7 @@ export default function DestinationsPage() {
         subtitle="From Himalayan valleys and sacred riverfronts to Mewari hilltop palaces and vibrant NCR executive enclaves — discover where Choice2stayhotels welcomes guests today."
         image={MEDIA.horizonRoadJourney}
         imageAlt="Curated Indian luxury destinations across Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Destinations" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Destinations", href: "/destinations" }]}
       />
 
       <section className="bg-[#FAF8F5] py-20 lg:py-28">

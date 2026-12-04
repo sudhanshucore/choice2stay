@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { RESERVATIONS_DESK } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact & Reservations Desk",
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Hotel Reservations in Noida",
   description:
-    "Reach the Choice2stayhotels central reservations desk, wedding planning studio, and corporate sales office in Noida.",
-};
+    "Find phone and email details for Choice2stayhotels reservations, wedding planning and corporate sales, plus office hours and directions for Noida.",
+});
 
 export default function ContactPage() {
   return (
@@ -21,7 +22,7 @@ export default function ContactPage() {
         subtitle="Connect with our central reservations office for stay enquiries, multi-day destination weddings, corporate offsites, and partnership conversations."
         image={MEDIA.modernHotelLounge}
         imageAlt="Choice2stayhotels concierge lounge"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact" }]}
       />
 
       <section className="bg-[#F2EDE4] py-20 lg:py-28">

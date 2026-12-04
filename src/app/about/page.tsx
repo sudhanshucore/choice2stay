@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -6,12 +5,14 @@ import { Reveal } from "@/components/Reveal";
 import { ACTIVE_LOCATIONS, UPCOMING_DESTINATIONS } from "@/data/locations";
 import { HOTELS } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Story & Hospitality Philosophy",
+export const metadata = pageMetadata({
+  path: "/about",
+  title: "Our Story & Hotel Collection",
   description:
-    "Discover the story behind Choice2stayhotels — an Indian luxury hospitality collection spanning 7 active destinations, 11 distinctive properties, and 11 upcoming retreats.",
-};
+    "Meet Choice2stayhotels and explore the story behind its collection of 11 Indian hotels and resorts, from forest lodges to heritage palaces.",
+});
 
 const PHILOSOPHY_PRINCIPLES = [
   {
@@ -50,7 +51,7 @@ export default function AboutPage() {
         subtitle="Born from a love for India's diverse landscapes, Choice2stayhotels gathers distinct wilderness resorts, palace stays, alpine retreats, and urban sanctuaries under one thoughtful standard."
         image={MEDIA.marbleLobbyLounge}
         imageAlt="Architectural interior at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Story" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Story", href: "/about" }]}
       />
 
       {/* Footprint Metrics Band */}
