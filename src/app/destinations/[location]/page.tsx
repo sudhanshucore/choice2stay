@@ -7,12 +7,16 @@ import { PageHero } from "@/components/PageHero";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
+import { destinationPath } from "@/config/site";
 import { ACTIVE_LOCATIONS, getLocationBySlug } from "@/data/locations";
 import { getHotelsByLocation } from "@/data/hotels";
+import { pageMetadata } from "@/lib/seo";
 
 interface LocationPageProps {
   params: Promise<{ location: string }>;
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return ACTIVE_LOCATIONS.map((loc) => ({
@@ -25,12 +29,13 @@ export async function generateMetadata({
 }: LocationPageProps): Promise<Metadata> {
   const { location } = await params;
   const loc = getLocationBySlug(location);
-  if (!loc) return { title: "Destination Not Found" };
+  if (!loc) notFound();
 
-  return {
-    title: `${loc.name} Luxury Stays & Resorts`,
-    description: `${loc.tagline} Explore curated Choice2stayhotels sanctuaries in ${loc.name}, ${loc.region}.`,
-  };
+  return pageMetadata({
+    path: destinationPath(loc.slug),
+    title: `Luxury Hotels & Resorts in ${loc.name}`,
+    description: `${loc.tagline} Explore stays and travel experiences in ${loc.name}, ${loc.region}.`,
+  });
 }
 
 export default async function LocationDetailPage({ params }: LocationPageProps) {
@@ -52,7 +57,7 @@ export default async function LocationDetailPage({ params }: LocationPageProps) 
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Destinations", href: "/destinations" },
-          { label: loc.name },
+          { label: loc.name, href: destinationPath(loc.slug) },
         ]}
         ctaLabel={`BOOK IN ${loc.name.toUpperCase()}`}
         ctaHref={`/booking?location=${loc.slug}`}

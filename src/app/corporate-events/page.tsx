@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { HOTELS } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Corporate Events & Retreats",
+export const metadata = pageMetadata({
+  path: "/corporate-events",
+  title: "Corporate Event Venues & Team Retreats",
   description:
-    "Host executive conferences, board meetings, and inspiring team retreats across Noida, Jim Corbett, Kukas - Jaipur, Rishikesh, and Kasauli with Choice2stayhotels.",
-};
+    "Find meeting rooms, conference venues and team offsites with Choice2stayhotels in Noida, Jim Corbett, Jaipur, Rishikesh and Kasauli.",
+});
 
 const MICE_PILLARS = [
   {
@@ -42,7 +43,7 @@ export default function CorporateEventsPage() {
         subtitle="Seamless urban boardrooms in Noida alongside inspiring wilderness and heritage retreats in Jim Corbett, Jaipur, Udaipur, and the Himalayas."
         image={MEDIA.executiveConference}
         imageAlt="Executive boardroom and conference lounge at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Corporate Events" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Corporate Events", href: "/corporate-events" }]}
       />
 
       <section className="border-b border-[rgba(26,26,26,0.12)] bg-[#FAF8F5] py-20 lg:py-28">

@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_ORIGIN } from "@/config/site";
 
 interface BreadcrumbItem {
   label: string;
-  href?: string;
+  href: string;
 }
 
 interface PageHeroProps {
@@ -31,12 +33,26 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative flex min-h-[48svh] items-end overflow-hidden border-b border-[rgba(26,26,26,0.12)] bg-[#161616] text-[#FAF8F5] lg:min-h-[60svh]">
+      {breadcrumbs && breadcrumbs.length > 1 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: breadcrumbs.map(({ label, href }, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: label,
+              item: new URL(href, SITE_ORIGIN).href,
+            })),
+          }}
+        />
+      )}
       <div className="absolute inset-0">
         <Image
           src={image}
           alt={imageAlt}
           fill
-          priority
+          preload
           sizes="100vw"
           className="object-cover"
         />
@@ -50,12 +66,12 @@ export function PageHero({
             {breadcrumbs.map((crumb, idx) => (
               <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-2">
                 {idx > 0 && <span aria-hidden="true">/</span>}
-                {crumb.href ? (
+                {idx < breadcrumbs.length - 1 ? (
                   <Link href={crumb.href} className="transition-colors hover:text-[#DFC39D]">
                     {crumb.label}
                   </Link>
                 ) : (
-                  <span className="text-[#DFC39D]">{crumb.label}</span>
+                  <span aria-current="page" className="text-[#DFC39D]">{crumb.label}</span>
                 )}
               </span>
             ))}

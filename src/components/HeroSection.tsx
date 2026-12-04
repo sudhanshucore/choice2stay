@@ -209,7 +209,7 @@ export function HeroSection({
               src={activeSlide.image}
               alt={`${activeSlide.property} in ${activeSlide.destination}`}
               fill
-              priority={currentIndex === 0}
+              fetchPriority={currentIndex === 0 ? "high" : undefined}
               loading="eager"
               sizes="100vw"
               className="object-cover object-center"

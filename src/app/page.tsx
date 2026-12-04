@@ -8,9 +8,22 @@ import { UpcomingSection } from "@/components/UpcomingSection";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
-import { HOMEPAGE_FAQS } from "@/data/hotels";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
+import { HOMEPAGE_FAQS, RESERVATIONS_DESK } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 import { GalleryPhoto } from "@/types/hospitality";
+
+const homeUrl = `${SITE_ORIGIN}/`;
+const description =
+  "Discover 11 luxury hotels and resorts across India, from Jim Corbett and Rishikesh to Udaipur and Jaipur. Explore stays, wedding venues and corporate retreats.";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: `Luxury Hotels & Resorts in India | ${SITE_NAME}`,
+  description,
+});
 
 const FOUR_PILLARS = [
   {
@@ -120,6 +133,34 @@ const HOME_JOURNAL_PHOTOS: GalleryPhoto[] = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": `${homeUrl}#website`,
+              name: SITE_NAME,
+              url: homeUrl,
+              inLanguage: "en-IN",
+              publisher: { "@id": `${homeUrl}#organization` },
+            },
+            {
+              "@type": "Organization",
+              "@id": `${homeUrl}#organization`,
+              name: SITE_NAME,
+              url: homeUrl,
+              description,
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "reservations",
+                telephone: RESERVATIONS_DESK.phone,
+                email: RESERVATIONS_DESK.email,
+              },
+            },
+          ],
+        }}
+      />
       {/* 2. Full-Bleed Editorial Hero + Quick Discovery Bar */}
       <HeroSection />
 

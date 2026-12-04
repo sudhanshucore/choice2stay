@@ -8,6 +8,7 @@ import { FloatingContact } from "@/components/FloatingContact";
 import { Preloader } from "@/components/Preloader";
 import { BackToTop } from "@/components/BackToTop";
 import { MotionProvider } from "@/components/MotionProvider";
+import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -32,12 +33,11 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Choice2stayhotels | Curated Luxury Hotels & Resorts Across India",
-    template: "%s | Choice2stayhotels",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Discover Choice2stayhotels — an editorial collection of 11 curated luxury hotels, heritage palaces, forest lodges, and Himalayan retreats across Noida, Jim Corbett, Rishikesh, Kasauli, Kasol, Udaipur, and Kukas - Jaipur.",
 };
 
 export default function RootLayout({
@@ -47,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable}`}
     >
       <body className="flex min-h-[100dvh] flex-col bg-[#FAF8F5] font-sans text-[#1A1A1A] antialiased">

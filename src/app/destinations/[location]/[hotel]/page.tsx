@@ -6,12 +6,17 @@ import { Clock, Mail, MapPin, Phone, Utensils, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
+import { destinationPath, hotelPath, SITE_ORIGIN } from "@/config/site";
 import { HOTELS, getHotelBySlug, getHotelsByLocation } from "@/data/hotels";
+import { pageMetadata } from "@/lib/seo";
 
 interface HotelPageProps {
   params: Promise<{ location: string; hotel: string }>;
 }
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return HOTELS.map((hotel) => ({
@@ -25,12 +30,13 @@ export async function generateMetadata({
 }: HotelPageProps): Promise<Metadata> {
   const { location, hotel } = await params;
   const property = getHotelBySlug(location, hotel);
-  if (!property) return { title: "Property Not Found" };
+  if (!property) notFound();
 
-  return {
-    title: `${property.name} · ${property.locationName}`,
-    description: `${property.tagline} Book luxury rooms, suites, dining, and events at ${property.name} in ${property.locationName}.`,
-  };
+  return pageMetadata({
+    path: hotelPath(property.locationSlug, property.slug),
+    title: `${property.name}, ${property.locationName}`,
+    description: `${property.tagline} Explore rooms, dining and event spaces at ${property.name}.`,
+  });
 }
 
 export default async function HotelDetailPage({ params }: HotelPageProps) {
@@ -38,12 +44,27 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
   const property = getHotelBySlug(location, hotel);
   if (!property) notFound();
 
+  const path = hotelPath(property.locationSlug, property.slug);
+  const url = new URL(path, SITE_ORIGIN).href;
   const siblingHotels = getHotelsByLocation(location).filter(
     (h) => h.slug !== property.slug
   );
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Hotel",
+          "@id": `${url}#hotel`,
+          name: property.name,
+          url,
+          description: property.tagline,
+          address: property.address,
+          telephone: property.phone,
+          email: property.email,
+        }}
+      />
       <PageHero
         eyebrow={`CHOICE2STAYHOTELS · ${property.locationName.toUpperCase()}`}
         title={property.name}
@@ -53,8 +74,8 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Destinations", href: "/destinations" },
-          { label: property.locationName, href: `/destinations/${property.locationSlug}` },
-          { label: property.name },
+          { label: property.locationName, href: destinationPath(property.locationSlug) },
+          { label: property.name, href: path },
         ]}
         ctaLabel="RESERVE YOUR STAY"
         ctaHref={`/booking?location=${property.locationSlug}&hotel=${property.slug}`}

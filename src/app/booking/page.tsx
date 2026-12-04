@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Phone, Mail, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { RESERVATIONS_DESK } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reservations & Booking Enquiry",
+export const metadata = pageMetadata({
+  path: "/booking",
+  title: "Hotel Reservations & Booking Enquiries",
   description:
-    "Check availability, seasonal privileges, and tailored stay reservations across Choice2stayhotels properties in India.",
-};
+    "Plan a stay with Choice2stayhotels. Choose an Indian destination, property, room category and travel dates for your booking enquiry.",
+});
 
 interface BookingPageProps {
   searchParams: Promise<{
@@ -34,7 +35,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
         subtitle="Confirm availability, bespoke room requests, airport transfers, or seasonal privileges directly with the Choice2stayhotels reservations desk."
         image={MEDIA.suiteReflectionPool}
         imageAlt="Luxury suite reflection pool at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Booking" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Booking", href: "/booking" }]}
       />
 
       <section className="bg-[#F2EDE4] py-20 lg:py-28">

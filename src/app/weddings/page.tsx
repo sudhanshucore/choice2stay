@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
@@ -6,12 +5,14 @@ import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { HOTELS } from "@/data/hotels";
 import { MEDIA } from "@/data/media";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Destination Weddings",
+export const metadata = pageMetadata({
+  path: "/weddings",
+  title: "Destination Wedding Venues in India",
   description:
-    "Host regal Udaipur palace weddings, Jaipur royal tent celebrations, Jim Corbett orchard vows, and tranquil Rishikesh gatherings with Choice2stayhotels.",
-};
+    "Explore destination wedding venues in Udaipur, Jaipur, Jim Corbett and Rishikesh, from palace courtyards and orchard lawns to riverside settings.",
+});
 
 const WEDDING_SHOWCASE_SLUGS = [
   "bhairavgarh-palace-resort",
@@ -36,7 +37,7 @@ export default function WeddingsPage() {
         subtitle="From sandstone Aravalli palaces in Udaipur and Kukas - Jaipur to emerald sal-forest lawns in Jim Corbett — curated estates orchestrated for timeless vows."
         image={MEDIA.weddingBanquet}
         imageAlt="Destination wedding venue and celebration lawns at Choice2stayhotels"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Weddings" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Weddings", href: "/weddings" }]}
       />
 
       {/* Signature Wedding Venues Grid */}
