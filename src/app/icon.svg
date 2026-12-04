@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#162A24" />
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#C5A47E" stroke-width="1.2" stroke-opacity="0.75" />
+  <path d="M32 10 L33.4 13.6 L37 15 L33.4 16.4 L32 20 L30.6 16.4 L27 15 L30.6 13.6 Z" fill="#C5A47E" />
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, &#39;Times New Roman&#39;, serif" font-size="21" font-weight="500" letter-spacing="1.5" fill="#FAF8F5">C2S</text>
+  <line x1="20" y1="49" x2="44" y2="49" stroke="#C5A47E" stroke-width="1" stroke-opacity="0.7" />
+</svg>

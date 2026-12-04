@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-ivory: #FAF8F5;
+  --color-sand: #F2EDE4;
+  --color-obsidian: #161616;
+  --color-charcoal: #1A1A1A;
+  --color-slate: #66605A;
+  --color-gold: #A68966;
+}
+
+:root {
+  --bg-ivory: #FAF8F5;
+  --bg-sand: #F2EDE4;
+  --bg-obsidian: #161616;
+  --text-charcoal: #1A1A1A;
+  --text-slate: #66605A;
+  --accent-gold: #A68966;
+  --border-hairline: rgba(26, 26, 26, 0.12);
+  --border-hairline-dark: rgba(250, 248, 245, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+::selection {
+  background-color: rgba(166, 137, 102, 0.22);
+  color: #1A1A1A;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle architectural editorial scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(166, 137, 102, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(166, 137, 102, 0.75);
+}

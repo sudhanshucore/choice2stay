@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { PageHero } from "@/components/PageHero";
+import { BookingInquiryForm } from "@/components/BookingInquiryForm";
+import { RESERVATIONS_DESK } from "@/data/hotels";
+import { MEDIA } from "@/data/media";
+
+export const metadata: Metadata = {
+  title: "Contact & Reservations Desk",
+  description:
+    "Reach the Choice2stayhotels central reservations desk, wedding planning studio, and corporate sales office in Noida.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="CONCIERGE & SALES OFFICES"
+        title="Always warm,"
+        titleAccent="always attentive."
+        subtitle="Connect with our central reservations office for stay enquiries, multi-day destination weddings, corporate offsites, and partnership conversations."
+        image={MEDIA.modernHotelLounge}
+        imageAlt="Choice2stayhotels concierge lounge"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+      />
+
+      <section className="bg-[#F2EDE4] py-20 lg:py-28">
+        <div className="mx-auto max-w-[1360px] px-6 md:px-10 lg:px-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            {/* Contact Offices Column */}
+            <div className="space-y-6 lg:col-span-5">
+              <div className="border border-[rgba(26,26,26,0.14)] bg-[#FAF8F5] p-8">
+                <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A68966]">
+                  01. CENTRAL RESERVATIONS
+                </span>
+                <h2 className="mt-3 font-serif text-3xl text-[#1A1A1A]">
+                  Guest Reservations Desk
+                </h2>
+                <div className="mt-6 space-y-4 text-sm text-[#66605A]">
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 text-[#A68966]" />
+                    <a
+                      href={`tel:${RESERVATIONS_DESK.phone.replace(/\s+/g, "")}`}
+                      className="text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {RESERVATIONS_DESK.phone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-[#A68966]" />
+                    <a
+                      href={`mailto:${RESERVATIONS_DESK.email}`}
+                      className="break-all text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {RESERVATIONS_DESK.email}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-4 w-4 text-[#A68966]" />
+                    <span>{RESERVATIONS_DESK.hours}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border border-[rgba(26,26,26,0.14)] bg-[#FAF8F5] p-8">
+                <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A68966]">
+                  02. CORPORATE &amp; WEDDING SALES
+                </span>
+                <h2 className="mt-3 font-serif text-3xl text-[#1A1A1A]">
+                  Noida Regional Office
+                </h2>
+                <div className="mt-6 space-y-4 text-sm text-[#66605A]">
+                  <div className="flex items-center gap-3">
+                    <Building2 className="h-4 w-4 shrink-0 text-[#A68966]" />
+                    <span>Choice2stayhotels Hospitality Group</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A68966]" />
+                    <span>{RESERVATIONS_DESK.officeAddress}</span>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 shrink-0 text-[#A68966]" />
+                    <a
+                      href={`tel:${RESERVATIONS_DESK.corporatePhone.replace(/\s+/g, "")}`}
+                      className="text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {RESERVATIONS_DESK.corporatePhone}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-[#A68966]" />
+                    <a
+                      href={`mailto:${RESERVATIONS_DESK.weddingsEmail}`}
+                      className="break-all text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {RESERVATIONS_DESK.weddingsEmail}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 shrink-0 text-[#A68966]" />
+                    <a
+                      href={`mailto:${RESERVATIONS_DESK.corporateEmail}`}
+                      className="break-all text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {RESERVATIONS_DESK.corporateEmail}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Contact Form */}
+            <div className="lg:col-span-7">
+              <BookingInquiryForm mode="contact" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
