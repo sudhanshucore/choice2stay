@@ -112,14 +112,14 @@ const HOME_JOURNAL_PHOTOS: GalleryPhoto[] = [
   },
   {
     src: MEDIA.fineDiningGreen,
-    alt: "Fine botanical dining salon across Choice2stayhotels",
+    alt: "Trinantara Cloves botanical dining deck at Trinantara Resort & Spa",
     caption: "Shared tables · Trinantara Cloves",
     category: "Dining",
   },
   {
     src: MEDIA.riverYogaCalm,
-    alt: "Quiet emerald river bend in Rishikesh",
-    caption: "Sacred river stillness · Rishikesh",
+    alt: "Illuminated riverside promenade at twilight at Moha Resort in Rishikesh",
+    caption: "Riverside twilight · Moha Resort",
     category: "Rishikesh",
   },
   {

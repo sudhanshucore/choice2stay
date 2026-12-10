@@ -1,5 +1,5 @@
 import { ActiveLocation, UpcomingDestination } from "@/types/hospitality";
-import { MEDIA } from "./media";
+import { MEDIA, UPCOMING_MEDIA } from "./media";
 
 export const ACTIVE_LOCATIONS: ActiveLocation[] = [
   {
@@ -43,7 +43,7 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
         subtitle: "Unwind in amber-lit poise.",
         description:
           "Artisanal teas, single-origin pours, and quiet reading corners designed for post-boardroom decompression.",
-        image: MEDIA.modernHotelLounge,
+        image: "/images/hotels/nimantran-hotels-and-suites/gallery-4.jpg",
       },
       {
         index: "02",
@@ -51,32 +51,32 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
         subtitle: "Celebrations tailored to detail.",
         description:
           "Custom floral tablescapes, chef-led tasting menus, and seamless valet hospitality for milestone gatherings.",
-        image: MEDIA.weddingBanquet,
+        image: "/images/hotels/nimantran-hotels-and-suites/story.jpg",
       },
     ],
     gallery: [
       {
-        src: MEDIA.grandHotelReflection,
-        alt: "Architectural facade of Nimantran Hotels & Suites in Noida",
-        caption: "Evening arrival court · Noida",
+        src: "/images/hotels/nimantran-hotels-and-suites/hero.jpg",
+        alt: "Illuminated arrival desk and lobby at Nimantran Hotels & Suites in Noida",
+        caption: "Arrival reception · Noida",
         category: "Noida",
       },
       {
-        src: MEDIA.marbleLobbyLounge,
-        alt: "Sunlit marble hotel lobby lounge",
-        caption: "The arrival pavilion · Noida",
+        src: "/images/hotels/nimantran-hotels-and-suites/story.jpg",
+        alt: "Velvet lounge seating at Nimantran Hotels & Suites",
+        caption: "The arrival salon · Noida",
         category: "Noida",
       },
       {
-        src: MEDIA.suiteTimberWarm,
-        alt: "Executive suite bedroom with warm timber accents",
+        src: "/images/hotels/nimantran-hotels-and-suites/room-1.jpg",
+        alt: "Executive timber-accented suite in Noida",
         caption: "Executive timber suite · Noida",
         category: "Noida",
       },
       {
-        src: MEDIA.executiveConference,
-        alt: "Boardroom and corporate meeting lounge",
-        caption: "Private boardroom suite · Noida",
+        src: "/images/hotels/nimantran-hotels-and-suites/gallery-1.jpg",
+        alt: "Private pool-facing sit-out balcony in Noida",
+        caption: "Poolside balcony terrace · Noida",
         category: "Noida",
       },
     ],
@@ -257,25 +257,25 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
     gallery: [
       {
         src: MEDIA.rishikeshRiverfront,
-        alt: "Emerald river flowing through Rishikesh foothills",
-        caption: "Sacred valley bends · Rishikesh",
+        alt: "Rooftop infinity pool overlooking Rishikesh hills at twilight",
+        caption: "Rooftop horizon · Hotel Holy Vivasa",
         category: "Rishikesh",
       },
       {
         src: MEDIA.riverYogaCalm,
-        alt: "Serene spiritual waters in Rishikesh",
-        caption: "Morning stillness · Rishikesh",
+        alt: "Twilight riverside promenade at Moha Resort in Rishikesh",
+        caption: "Evening riverfront promenade · Moha Resort",
         category: "Rishikesh",
       },
       {
-        src: MEDIA.spaBotanicalStones,
-        alt: "Botanical Ayurvedic spa ritual setup",
-        caption: "Ayurvedic therapy suite · Rishikesh",
+        src: "/images/hotels/hotel-holy-vivasa/story.jpg",
+        alt: "Glass-canopy rooftop Skybar lounge in Rishikesh",
+        caption: "Conservatory Skybar lounge · Rishikesh",
         category: "Rishikesh",
       },
       {
-        src: MEDIA.suiteStoneWood,
-        alt: "Warm natural stone and timber suite interior",
+        src: "/images/hotels/hotel-holy-vivasa/room-1.jpg",
+        alt: "Warm contemporary sanctuary suite at Hotel Holy Vivasa",
         caption: "Sanctuary suite · Rishikesh",
         category: "Rishikesh",
       },
@@ -339,7 +339,7 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
         subtitle: "Follow mist along ancient bridle paths.",
         description:
           "Guided morning walks through silent pine groves, spotting Himalayan bulbuls and wildflowers.",
-        image: MEDIA.hillsideCottage,
+        image: "/images/hotels/royal-pine-resort/story.jpg",
       },
       {
         index: "02",
@@ -347,25 +347,25 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
         subtitle: "Warm scones and Kangra first-flush.",
         description:
           "Afternoon tea trays served on timber decks while valley clouds drift past eye level.",
-        image: MEDIA.upscaleEveningDining,
+        image: "/images/hotels/royal-pine-resort/gallery-1.jpg",
       },
     ],
     gallery: [
       {
-        src: MEDIA.pineSanctuary,
-        alt: "Hillside sanctuary surrounded by pine trees in Kasauli",
-        caption: "Cedar hillside outlook · Kasauli",
+        src: "/images/hotels/royal-pine-resort/hero.jpg",
+        alt: "Royal Pine Resort illuminated on hillside pine slopes at twilight in Kasauli",
+        caption: "Cedar hillside glow · Kasauli",
         category: "Kasauli",
       },
       {
-        src: MEDIA.hillsideCottage,
-        alt: "Timber cottage overlooking mountain valley",
-        caption: "Private balcony views · Royal Pine Resort",
+        src: "/images/hotels/royal-pine-resort/story.jpg",
+        alt: "Sunlit pine-forest glass conservatory lounge at Royal Pine Resort",
+        caption: "Glass conservatory lounge · Royal Pine Resort",
         category: "Kasauli",
       },
       {
-        src: MEDIA.suiteClassicKing,
-        alt: "Warm cozy hotel suite with soft linen",
+        src: "/images/hotels/royal-pine-resort/room-1.jpg",
+        alt: "Pinewood deluxe twin room opening onto misty Kasauli valley balcony",
         caption: "Pine view bedroom · Kasauli",
         category: "Kasauli",
       },
@@ -437,21 +437,21 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
     ],
     gallery: [
       {
-        src: MEDIA.himalayanPeaks,
-        alt: "Towering Himalayan peaks over Parvati Valley near Kasol",
-        caption: "High valley panorama · Kasol",
+        src: "/images/hotels/kailasha-himalayan-village-resort/hero.jpg",
+        alt: "Elevated stone and cedar towers at Kailasha Himalayan Village Resort near Kasol",
+        caption: "Deodar forest cottages · Kasol",
         category: "Kasol",
       },
       {
-        src: MEDIA.mountainChalet,
-        alt: "Alpine wooden chalet tucked in mountain forest",
+        src: "/images/hotels/kailasha-himalayan-village-resort/room-1.jpg",
+        alt: "Kathkuniya deodar timber cottage tucked against Parvati peaks",
         caption: "Cedar village chalets · Kailasha",
         category: "Kasol",
       },
       {
-        src: MEDIA.himalayanRiverValley,
-        alt: "Glacial mountain river flowing through valley rocks",
-        caption: "Parvati snowmelt stream · Kasol",
+        src: "/images/hotels/kailasha-himalayan-village-resort/gallery-4.jpg",
+        alt: "Treetop panoramic cottage estate in Parvati valley",
+        caption: "Parvati pine valley panorama · Kasol",
         category: "Kasol",
       },
     ],
@@ -522,27 +522,27 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
     ],
     gallery: [
       {
-        src: MEDIA.udaipurPalace,
-        alt: "Palatial Rajasthani architecture illuminated at dusk in Udaipur",
+        src: "/images/hotels/bhairavgarh-palace-resort/hero.jpg",
+        alt: "Bhairavgarh Palace Resort sandstone facade illuminated at dusk in Udaipur",
         caption: "Mewari twilight · Udaipur",
         category: "Udaipur",
       },
       {
-        src: MEDIA.udaipurHeritageView,
-        alt: "Udaipur lakes and Aravalli hills panorama",
-        caption: "Aravalli & lake horizon · Udaipur",
+        src: "/images/hotels/brahma-niwas-hotel/room-2.jpg",
+        alt: "Lake Pichola arched window view at Brahma Niwas Hotel",
+        caption: "Lake Pichola horizon · Udaipur",
         category: "Udaipur",
       },
       {
-        src: MEDIA.rajasthanRoyalArch,
-        alt: "Carved sandstone arches inside a Rajasthan palace hotel",
-        caption: "Carved sandstone veranda · Udaipur",
+        src: "/images/hotels/bhairavgarh-palace-resort/room-1.jpg",
+        alt: "Carved Mewari jharokha window suite overlooking Aravalli hills",
+        caption: "Jharokha hill suite · Udaipur",
         category: "Udaipur",
       },
       {
-        src: MEDIA.infinityPoolSky,
-        alt: "Hilltop courtyard pool reflecting golden sky",
-        caption: "Terrace reflection pool · Udaipur",
+        src: "/images/hotels/brahma-niwas-hotel/hero.jpg",
+        alt: "Twilight rooftop infinity pool overlooking Udaipur lake",
+        caption: "Lakeside infinity pool · Udaipur",
         category: "Udaipur",
       },
     ],
@@ -613,26 +613,26 @@ export const ACTIVE_LOCATIONS: ActiveLocation[] = [
     ],
     gallery: [
       {
-        src: MEDIA.jaipurFort,
-        alt: "Aravalli fort ridges near Kukas, Jaipur",
+        src: "/images/hotels/rajasthali-resort-and-spa/hero.jpg",
+        alt: "Rajasthali Resort & Spa Aravalli palace facade at twilight in Kukas",
         caption: "Amber & Aravalli valley · Kukas - Jaipur",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.marblePalaceGardens,
-        alt: "Symmetrical royal gardens and palace pavilion",
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-1.jpg",
+        alt: "Aerial estate gardens and tented village at Rajasthali Resort & Spa",
         caption: "Ceremonial courtyard · Rajasthali Resort & Spa",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.grandCelebrationLawn,
-        alt: "Outdoor royal banquet dining setup",
-        caption: "Starlight banquet · Kukas - Jaipur",
+        src: "/images/hotels/rajasthali-resort-and-spa/room-2.jpg",
+        alt: "Crimson silk luxury royal tent suite at Rajasthali",
+        caption: "Royal Luxury Tent · Kukas - Jaipur",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.poolsideLoungers,
-        alt: "Sunlit resort pool and cabanas",
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-2.jpg",
+        alt: "Limestone courtyard swimming pool beneath Aravalli hills",
         caption: "Courtyard pool · Rajasthali Resort & Spa",
         category: "Kukas - Jaipur",
       },
@@ -662,7 +662,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "Late 2026",
     concept: "Portuguese-inspired coastal villas shaded by coconut palms and private sunset decks.",
     plannedOfferings: ["Private Plunge Villas", "Beachfront Sundowner Bar", "Intimate Coastal Weddings"],
-    previewImage: MEDIA.tropicalVillaPool,
+    previewImage: UPCOMING_MEDIA.coastalPoolVilla,
   },
   {
     slug: "delhi",
@@ -673,7 +673,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "An understated sanctuary hotel near Lutyens' avenues with diplomatic suites and courtyard dining.",
     plannedOfferings: ["Diplomatic Residences", "Member Reading Salon", "Executive Boardrooms"],
-    previewImage: MEDIA.boutiqueLobby,
+    previewImage: UPCOMING_MEDIA.delhiUrbanLobby,
   },
   {
     slug: "gurgaon",
@@ -684,7 +684,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Architectural corporate retreat and urban lifestyle hotel tailored for leadership summits.",
     plannedOfferings: ["Convention Auditorium", "Skyline Pool Club", "Signature Brasserie"],
-    previewImage: MEDIA.contemporaryEstate,
+    previewImage: UPCOMING_MEDIA.contemporaryVilla,
   },
   {
     slug: "lucknow",
@@ -695,7 +695,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Refined courtyard hospitality celebrating Nawabi architectural poise and heirloom Awadhi kitchens.",
     plannedOfferings: ["Awadhi Heirloom Dining", "Grand Veranda Lawns", "Heritage Courtyards"],
-    previewImage: MEDIA.rajasthanRoyalArch,
+    previewImage: UPCOMING_MEDIA.heritageArchway,
   },
   {
     slug: "lansdowne",
@@ -706,7 +706,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Quiet cantonment ridge cottages surrounded by untouched oak forests and Himalayan silence.",
     plannedOfferings: ["Ridge Cottages", "Stargazing Decks", "Forest Tea Pavilion"],
-    previewImage: MEDIA.mistyForestCanopy,
+    previewImage: UPCOMING_MEDIA.mistyValleyForest,
   },
   {
     slug: "nainital",
@@ -717,7 +717,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Restored colonial summerhouse suites overlooking mist-wrapped Himalayan valleys.",
     plannedOfferings: ["Valley Suites", "Sunroom Conservatory", "Kumaoni Hearth"],
-    previewImage: MEDIA.pineSanctuary,
+    previewImage: UPCOMING_MEDIA.pineRetreat,
   },
   {
     slug: "mussoorie",
@@ -728,7 +728,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Elevated cedar-and-stone suites perched above the Doon valley with sweeping winterline views.",
     plannedOfferings: ["Winterline Suites", "Heated Infinity Pool", "Library Lounge"],
-    previewImage: MEDIA.hillsideCottage,
+    previewImage: UPCOMING_MEDIA.hillsideCottage,
   },
   {
     slug: "sariska",
@@ -739,7 +739,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Earthy limestone safari lodges bordering Sariska's rugged valleys and historic forts.",
     plannedOfferings: ["Safari Tented Suites", "Naturalist Campfires", "Stepwell Courtyard"],
-    previewImage: MEDIA.corbettSafariWilderness,
+    previewImage: UPCOMING_MEDIA.safariLandscape,
   },
   {
     slug: "jaipur",
@@ -750,7 +750,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "A heritage urban haveli near Jaipur's historic quarters designed for cultural immersions.",
     plannedOfferings: ["Courtyard Haveli Suites", "Rooftop Baradari", "Artisan Atelier"],
-    previewImage: MEDIA.marblePalaceGardens,
+    previewImage: UPCOMING_MEDIA.palaceGardens,
   },
   {
     slug: "pushkar",
@@ -761,7 +761,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Whitewashed desert pavilion villas nestled among rose orchards and serene dune ridges.",
     plannedOfferings: ["Rose Orchard Villas", "Dune Sundowners", "Mindful Spa"],
-    previewImage: MEDIA.courtyardGarden,
+    previewImage: UPCOMING_MEDIA.gardenCourtyard,
   },
   {
     slug: "jodhpur",
@@ -772,7 +772,7 @@ export const UPCOMING_DESTINATIONS: UpcomingDestination[] = [
     expectedLaunch: "2027",
     concept: "Sun-baked red sandstone villas looking toward Mehrangarh's silhouette and desert skies.",
     plannedOfferings: ["Fort-View Terraces", "Stepwell Dining", "Marwar Celebrations"],
-    previewImage: MEDIA.jaipurFort,
+    previewImage: UPCOMING_MEDIA.heritageFort,
   },
 ];
 

@@ -1,4 +1,12 @@
-import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+  SECONDARY_PHONE,
+  SECONDARY_PHONE_TEL,
+} from "@/config/contact";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { JsonLd } from "@/components/JsonLd";
@@ -52,19 +60,39 @@ export default function ContactPage() {
                   <div className="flex items-center gap-3">
                     <Phone className="h-4 w-4 text-[#A68966]" />
                     <a
-                      href={`tel:${RESERVATIONS_DESK.phone.replace(/\s+/g, "")}`}
+                      href={`tel:${PRIMARY_PHONE_TEL}`}
                       className="text-[#1A1A1A] hover:text-[#A68966]"
                     >
-                      {RESERVATIONS_DESK.phone}
+                      {PRIMARY_PHONE}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 text-[#A68966]" />
+                    <a
+                      href={`tel:${SECONDARY_PHONE_TEL}`}
+                      className="text-[#1A1A1A] hover:text-[#A68966]"
+                    >
+                      {SECONDARY_PHONE}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="h-4 w-4 text-[#A68966]" />
                     <a
-                      href={`mailto:${RESERVATIONS_DESK.email}`}
+                      href={`mailto:${EMAIL}`}
                       className="break-all text-[#1A1A1A] hover:text-[#A68966]"
                     >
-                      {RESERVATIONS_DESK.email}
+                      {EMAIL}
+                    </a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <MessageCircle className="h-4 w-4 text-[#A68966]" />
+                    <a
+                      href={buildWhatsAppHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#A68966] underline underline-offset-4 hover:text-[#1A1A1A]"
+                    >
+                      Chat on WhatsApp ({PRIMARY_PHONE}) ↗
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
@@ -92,29 +120,29 @@ export default function ContactPage() {
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="h-4 w-4 shrink-0 text-[#A68966]" />
-                    <a
-                      href={`tel:${RESERVATIONS_DESK.corporatePhone.replace(/\s+/g, "")}`}
-                      className="text-[#1A1A1A] hover:text-[#A68966]"
-                    >
-                      {RESERVATIONS_DESK.corporatePhone}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-2">
+                      <a
+                        href={`tel:${PRIMARY_PHONE_TEL}`}
+                        className="text-[#1A1A1A] hover:text-[#A68966]"
+                      >
+                        {PRIMARY_PHONE}
+                      </a>
+                      <span>/</span>
+                      <a
+                        href={`tel:${SECONDARY_PHONE_TEL}`}
+                        className="text-[#1A1A1A] hover:text-[#A68966]"
+                      >
+                        {SECONDARY_PHONE}
+                      </a>
+                    </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="h-4 w-4 shrink-0 text-[#A68966]" />
                     <a
-                      href={`mailto:${RESERVATIONS_DESK.weddingsEmail}`}
+                      href={`mailto:${EMAIL}`}
                       className="break-all text-[#1A1A1A] hover:text-[#A68966]"
                     >
-                      {RESERVATIONS_DESK.weddingsEmail}
-                    </a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 shrink-0 text-[#A68966]" />
-                    <a
-                      href={`mailto:${RESERVATIONS_DESK.corporateEmail}`}
-                      className="break-all text-[#1A1A1A] hover:text-[#A68966]"
-                    >
-                      {RESERVATIONS_DESK.corporateEmail}
+                      {EMAIL}
                     </a>
                   </div>
                 </div>

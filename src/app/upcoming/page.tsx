@@ -1,10 +1,18 @@
 import Image from "next/image";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+  SECONDARY_PHONE,
+  SECONDARY_PHONE_TEL,
+} from "@/config/contact";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { UPCOMING_DESTINATIONS } from "@/data/locations";
-import { MEDIA } from "@/data/media";
+import { UPCOMING_MEDIA } from "@/data/media";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const breadcrumbs = [
@@ -18,7 +26,7 @@ export const metadata = pageMetadata({
   description:
     "Preview 11 upcoming Choice2stayhotels destinations, including Goa, Delhi, Nainital, Jaipur and Jodhpur. Explore planned stays and experiences.",
   image: {
-    url: MEDIA.tropicalVillaPool,
+    url: UPCOMING_MEDIA.coastalPoolVilla,
     alt: "Upcoming coastal and heritage luxury retreats by Choice2stayhotels",
   },
 });
@@ -32,7 +40,7 @@ export default function UpcomingPage() {
         title="Eleven new worlds"
         titleAccent="taking shape."
         subtitle="From Konkan coast sunset decks and Garhwal mist ridges to heritage Marwar sandstone estates — explore Choice2stayhotels' expanding hospitality horizon."
-        image={MEDIA.tropicalVillaPool}
+        image={UPCOMING_MEDIA.coastalPoolVilla}
         imageAlt="Upcoming coastal and heritage luxury retreats by Choice2stayhotels"
         breadcrumbs={breadcrumbs}
       />
@@ -116,6 +124,26 @@ export default function UpcomingPage() {
             </p>
           </div>
           <BookingInquiryForm mode="upcoming" />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#66605A]">
+            <span>Pre-Opening &amp; Development Desk:</span>
+            <a href={`tel:${PRIMARY_PHONE_TEL}`} className="text-[#1A1A1A] hover:text-[#A68966]">
+              {PRIMARY_PHONE}
+            </a>
+            <a href={`tel:${SECONDARY_PHONE_TEL}`} className="text-[#1A1A1A] hover:text-[#A68966]">
+              {SECONDARY_PHONE}
+            </a>
+            <a href={`mailto:${EMAIL}`} className="text-[#1A1A1A] underline underline-offset-4 hover:text-[#A68966]">
+              {EMAIL}
+            </a>
+            <a
+              href={buildWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#A68966] underline underline-offset-4 hover:text-[#1A1A1A]"
+            >
+              WhatsApp Concierge ↗
+            </a>
+          </div>
         </div>
       </section>
     </>

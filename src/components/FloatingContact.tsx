@@ -1,16 +1,13 @@
 "use client";
 
 import {
-  DEFAULT_WHATSAPP_MESSAGE,
-  DISPLAY_PHONE,
-  PHONE_NUMBER,
-  WHATSAPP_NUMBER,
+  buildWhatsAppHref,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
 } from "@/config/contact";
 
 export function FloatingContact() {
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    DEFAULT_WHATSAPP_MESSAGE
-  )}`;
+  const whatsappHref = buildWhatsAppHref();
 
   return (
     <aside
@@ -50,8 +47,8 @@ export function FloatingContact() {
 
       {/* Phone Call Action Button */}
       <a
-        href={`tel:${PHONE_NUMBER}`}
-        aria-label={`Call Reservations at ${DISPLAY_PHONE}`}
+        href={`tel:${PRIMARY_PHONE_TEL}`}
+        aria-label={`Call Reservations at ${PRIMARY_PHONE}`}
         className="group relative flex items-center justify-end focus:outline-none"
       >
         <span

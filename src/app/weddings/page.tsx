@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+  SECONDARY_PHONE,
+  SECONDARY_PHONE_TEL,
+} from "@/config/contact";
 import { PageHero } from "@/components/PageHero";
 import { BookingInquiryForm } from "@/components/BookingInquiryForm";
 import { JsonLd } from "@/components/JsonLd";
@@ -121,6 +129,26 @@ export default function WeddingsPage() {
             </h2>
           </div>
           <BookingInquiryForm mode="wedding" />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-[#66605A]">
+            <span>Direct Celebrations Desk:</span>
+            <a href={`tel:${PRIMARY_PHONE_TEL}`} className="text-[#1A1A1A] hover:text-[#A68966]">
+              {PRIMARY_PHONE}
+            </a>
+            <a href={`tel:${SECONDARY_PHONE_TEL}`} className="text-[#1A1A1A] hover:text-[#A68966]">
+              {SECONDARY_PHONE}
+            </a>
+            <a href={`mailto:${EMAIL}`} className="text-[#1A1A1A] underline underline-offset-4 hover:text-[#A68966]">
+              {EMAIL}
+            </a>
+            <a
+              href={buildWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#A68966] underline underline-offset-4 hover:text-[#1A1A1A]"
+            >
+              WhatsApp Concierge ↗
+            </a>
+          </div>
         </div>
       </section>
     </>

@@ -2,6 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+} from "@/config/contact";
 import { ACTIVE_LOCATIONS, UPCOMING_DESTINATIONS } from "@/data/locations";
 import { HOTELS } from "@/data/hotels";
 
@@ -122,7 +128,7 @@ export function BookingInquiryForm({
           Thank you, <em className="italic text-[#A68966]">{fullName}.</em>
         </h3>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#66605A]">
-          Your {mode === "wedding" ? "celebration" : mode === "corporate" ? "corporate retreat" : mode === "upcoming" ? "pre-launch" : "stay"} enquiry has been registered with the Choice2stayhotels reservations desk. A dedicated hospitality specialist will reach out to <strong className="font-medium text-[#1A1A1A]">{email}</strong> and <strong className="font-medium text-[#1A1A1A]">{phone}</strong> within 4 business hours.
+          Your {mode === "wedding" ? "celebration" : mode === "corporate" ? "corporate retreat" : mode === "upcoming" ? "pre-launch" : "stay"} enquiry has been registered for the Choice2stayhotels reservations desk (<strong className="font-medium text-[#1A1A1A]">{EMAIL}</strong>). A dedicated hospitality specialist will reach out to <strong className="font-medium text-[#1A1A1A]">{email}</strong> and <strong className="font-medium text-[#1A1A1A]">{phone}</strong> within 4 business hours, or connect immediately via <a href={buildWhatsAppHref()} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[#A68966]">WhatsApp</a> or <a href={`tel:${PRIMARY_PHONE_TEL}`} className="underline underline-offset-4 hover:text-[#A68966]">{PRIMARY_PHONE}</a>.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 border-y border-[rgba(26,26,26,0.12)] py-5 text-xs sm:grid-cols-3">
@@ -334,7 +340,7 @@ export function BookingInquiryForm({
           <input
             type="email"
             required
-            placeholder="name@company.com"
+            placeholder="guest@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="mt-2 min-h-[48px] w-full rounded-none border border-[rgba(26,26,26,0.18)] bg-transparent px-4 py-3 text-base text-[#1A1A1A] placeholder:text-[#66605A]/60 focus:border-[#A68966] focus:outline-none md:text-sm"
@@ -348,7 +354,7 @@ export function BookingInquiryForm({
           <input
             type="tel"
             required
-            placeholder="+91 98XXX XXXXX"
+            placeholder="+91 81302 50578"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="mt-2 min-h-[48px] w-full rounded-none border border-[rgba(26,26,26,0.18)] bg-transparent px-4 py-3 text-base text-[#1A1A1A] placeholder:text-[#66605A]/60 focus:border-[#A68966] focus:outline-none md:text-sm"
@@ -370,9 +376,29 @@ export function BookingInquiryForm({
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(26,26,26,0.12)] pt-6">
-        <span className="text-xs text-[#66605A]">
-          Direct concierge response guaranteed within 4 hours.
-        </span>
+        <div className="space-y-1 text-xs text-[#66605A]">
+          <p>
+            Desk recipient:{" "}
+            <a href={`mailto:${EMAIL}`} className="text-[#1A1A1A] underline underline-offset-4 hover:text-[#A68966]">
+              {EMAIL}
+            </a>{" "}
+            &middot;{" "}
+            <a href={`tel:${PRIMARY_PHONE_TEL}`} className="text-[#1A1A1A] hover:text-[#A68966]">
+              {PRIMARY_PHONE}
+            </a>
+          </p>
+          <p>
+            Or chat instantly via{" "}
+            <a
+              href={buildWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#A68966] underline underline-offset-4 hover:text-[#1A1A1A]"
+            >
+              WhatsApp Reservations ↗
+            </a>
+          </p>
+        </div>
         <button
           type="submit"
           className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#161616] px-8 py-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#A68966] sm:w-auto"

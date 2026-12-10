@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock, Mail, MapPin, Phone, Utensils, Sparkles } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  SECONDARY_PHONE,
+  SECONDARY_PHONE_TEL,
+} from "@/config/contact";
 import { PageHero } from "@/components/PageHero";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -79,7 +84,10 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
               name: property.name,
               url,
               description: property.tagline,
-              image: [property.heroImage, property.storyImage],
+              image: [
+                new URL(property.heroImage, SITE_ORIGIN).href,
+                new URL(property.storyImage, SITE_ORIGIN).href,
+              ],
               priceRange: property.startingTariff,
               checkinTime: property.checkIn,
               checkoutTime: property.checkOut,
@@ -223,12 +231,21 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
                   </div>
                   <div className="flex items-center gap-3">
                     <Phone className="h-4 w-4 shrink-0 text-[#A68966]" />
-                    <a
-                      href={`tel:${property.phone.replace(/\s+/g, "")}`}
-                      className="text-[#1A1A1A] hover:text-[#A68966]"
-                    >
-                      {property.phone}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-2">
+                      <a
+                        href={`tel:${property.phone.replace(/\s+/g, "")}`}
+                        className="text-[#1A1A1A] hover:text-[#A68966]"
+                      >
+                        {property.phone}
+                      </a>
+                      <span>/</span>
+                      <a
+                        href={`tel:${SECONDARY_PHONE_TEL}`}
+                        className="text-[#1A1A1A] hover:text-[#A68966]"
+                      >
+                        {SECONDARY_PHONE}
+                      </a>
+                    </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <Mail className="h-4 w-4 shrink-0 text-[#A68966]" />
@@ -248,6 +265,16 @@ export default async function HotelDetailPage({ params }: HotelPageProps) {
                   >
                     BOOK THIS PROPERTY ↗
                   </Link>
+                  <a
+                    href={buildWhatsAppHref(
+                      `Hello Choice2stayhotels, I would like to enquire about ${property.name} (${property.locationName}).`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 border border-[#A68966] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#1A1A1A] transition-colors hover:bg-[#A68966] hover:text-[#161616]"
+                  >
+                    WHATSAPP PROPERTY DESK ↗
+                  </a>
                   <Link
                     href="/weddings"
                     className="flex w-full items-center justify-center gap-2 border border-[rgba(26,26,26,0.22)] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#1A1A1A] transition-colors hover:border-[#A68966] hover:text-[#A68966]"

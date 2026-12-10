@@ -7,7 +7,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { ACTIVE_LOCATIONS } from "@/data/locations";
-import { getHotelsByLocation, RESERVATIONS_DESK } from "@/data/hotels";
+import { getHotelsByLocation } from "@/data/hotels";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+} from "@/config/contact";
 
 const NAV_LINKS = [
   { label: "Destinations", href: "/destinations" },
@@ -131,10 +137,16 @@ export function Navbar() {
           </span>
           <div className="flex shrink-0 items-center gap-4 sm:gap-5">
             <a
-              href={`tel:${RESERVATIONS_DESK.phone.replace(/\s+/g, "")}`}
+              href={`tel:${PRIMARY_PHONE_TEL}`}
               className="hidden md:inline-block text-[#FAF8F5]/85 transition-colors hover:text-[#A68966]"
             >
-              RESERVATIONS {RESERVATIONS_DESK.phone}
+              {PRIMARY_PHONE}
+            </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="hidden lg:inline-block lowercase tracking-[0.12em] text-[#FAF8F5]/80 transition-colors hover:text-[#A68966]"
+            >
+              {EMAIL}
             </a>
             <Link
               href="/booking?offer=seasonal"
@@ -596,7 +608,29 @@ export function Navbar() {
                 ))}
               </div>
 
-              <div className="pt-4">
+              <div className="space-y-3 pt-4">
+                <div className="border-t border-[rgba(26,26,26,0.12)] pt-4 space-y-2 text-xs text-[#66605A]">
+                  <a
+                    href={`tel:${PRIMARY_PHONE_TEL}`}
+                    className="block font-medium text-[#1A1A1A] hover:text-[#A68966]"
+                  >
+                    Call {PRIMARY_PHONE} ↗
+                  </a>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="block break-all text-[#66605A] hover:text-[#A68966]"
+                  >
+                    {EMAIL}
+                  </a>
+                  <a
+                    href={buildWhatsAppHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-[10px] font-medium uppercase tracking-[0.16em] text-[#A68966] hover:text-[#1A1A1A]"
+                  >
+                    WhatsApp Concierge ↗
+                  </a>
+                </div>
                 <Link
                   href="/booking"
                   className="flex min-h-[52px] w-full items-center justify-center gap-3 bg-[#162A24] px-6 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#A68966]"

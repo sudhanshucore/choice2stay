@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { ACTIVE_LOCATIONS } from "@/data/locations";
 import { RESERVATIONS_DESK } from "@/data/hotels";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+  SECONDARY_PHONE,
+  SECONDARY_PHONE_TEL,
+} from "@/config/contact";
 
 export function Footer() {
   return (
@@ -132,42 +140,44 @@ export function Footer() {
                   Direct Reservations
                 </span>
                 <a
-                  href={`tel:${RESERVATIONS_DESK.phone.replace(/\s+/g, "")}`}
+                  href={`tel:${PRIMARY_PHONE_TEL}`}
                   className="mt-0.5 block transition-colors hover:text-[#A68966]"
                 >
-                  {RESERVATIONS_DESK.phone}
+                  {PRIMARY_PHONE}
                 </a>
                 <a
-                  href={`mailto:${RESERVATIONS_DESK.email}`}
-                  className="mt-0.5 block break-all text-xs text-[#FAF8F5]/65 transition-colors hover:text-[#A68966]"
+                  href={`tel:${SECONDARY_PHONE_TEL}`}
+                  className="mt-1 block transition-colors hover:text-[#A68966]"
                 >
-                  {RESERVATIONS_DESK.email}
+                  {SECONDARY_PHONE}
                 </a>
               </div>
               <div>
                 <span className="block text-[10px] tracking-[0.18em] text-[#FAF8F5]/50 uppercase">
-                  Weddings &amp; MICE Sales
+                  Official Concierge Email
                 </span>
                 <a
-                  href={`tel:${RESERVATIONS_DESK.corporatePhone.replace(/\s+/g, "")}`}
-                  className="mt-0.5 block transition-colors hover:text-[#A68966]"
+                  href={`mailto:${EMAIL}`}
+                  className="mt-0.5 block break-all text-xs text-[#FAF8F5]/75 transition-colors hover:text-[#A68966]"
                 >
-                  {RESERVATIONS_DESK.corporatePhone}
-                </a>
-                <a
-                  href={`mailto:${RESERVATIONS_DESK.weddingsEmail}`}
-                  className="mt-0.5 block break-all text-xs text-[#FAF8F5]/65 transition-colors hover:text-[#A68966]"
-                >
-                  {RESERVATIONS_DESK.weddingsEmail}
+                  {EMAIL}
                 </a>
               </div>
-              <div className="pt-2">
+              <div className="flex flex-wrap items-center gap-5 pt-2">
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 border-b border-[#A68966] pb-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#A68966] transition-colors hover:text-[#FAF8F5] hover:border-[#FAF8F5]"
                 >
                   SEND AN ENQUIRY ↗
                 </Link>
+                <a
+                  href={buildWhatsAppHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border-b border-[#FAF8F5]/30 pb-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF8F5]/80 transition-colors hover:border-[#A68966] hover:text-[#A68966]"
+                >
+                  WHATSAPP ↗
+                </a>
               </div>
             </div>
           </div>

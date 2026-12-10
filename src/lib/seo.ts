@@ -41,9 +41,14 @@ export function pageMetadata({
 }: PageMetadata): Metadata {
   const url = new URL(path, SITE_ORIGIN).href;
   const socialTitle = formatSocialTitle(title);
+  const resolvedImageUrl = image
+    ? image.url.startsWith("http")
+      ? image.url
+      : new URL(image.url, SITE_ORIGIN).href
+    : undefined;
   const ogImage = image
     ? {
-        url: image.url,
+        url: resolvedImageUrl!,
         width: image.width ?? 1200,
         height: image.height ?? 630,
         alt: image.alt,

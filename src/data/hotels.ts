@@ -1,14 +1,13 @@
 import { EditorialFaq, GalleryPhoto, Hotel } from "@/types/hospitality";
-import { DISPLAY_PHONE } from "@/config/contact";
+import { EMAIL, PRIMARY_PHONE, SECONDARY_PHONE } from "@/config/contact";
 import { ACTIVE_LOCATIONS } from "./locations";
-import { MEDIA } from "./media";
 
 export const RESERVATIONS_DESK = {
-  phone: DISPLAY_PHONE,
-  corporatePhone: "+91 70880 17028",
-  email: "reservations@choice2stayhotels.com",
-  weddingsEmail: "celebrations@choice2stayhotels.com",
-  corporateEmail: "corporate@choice2stayhotels.com",
+  phone: PRIMARY_PHONE,
+  corporatePhone: SECONDARY_PHONE,
+  email: EMAIL,
+  weddingsEmail: EMAIL,
+  corporateEmail: EMAIL,
   officeAddress: "Ithum Business Corridor, Sector 62, Noida, Uttar Pradesh 201309",
   hours: "Daily · 08:30 AM – 10:30 PM IST",
 };
@@ -45,8 +44,8 @@ export const HOTELS: Hotel[] = [
     name: "Nimantran Hotels & Suites",
     tagline: "Refined urban hospitality, sun-washed suites, and grand celebratory halls.",
     shortHighlight: "Sunlit executive suites and pillarless celebration salons in Noida.",
-    heroImage: MEDIA.grandHotelReflection,
-    storyImage: MEDIA.marbleLobbyLounge,
+    heroImage: "/images/hotels/nimantran-hotels-and-suites/hero.jpg",
+    storyImage: "/images/hotels/nimantran-hotels-and-suites/story.jpg",
     storyHeadline: "Urban poise with",
     storyHeadlineAccent: "ancestral warmth.",
     storyParagraphs: [
@@ -54,8 +53,8 @@ export const HOTELS: Hotel[] = [
       "High-ceilinged stone lobbies open onto warm timber suites, bespoke dining rooms, and versatile event salons designed for seamless weekday boardrooms and candlelit weekend receptions.",
     ],
     address: "Sector 62 Hospitality Enclave, Noida, Uttar Pradesh 201309",
-    phone: "+91 70880 17028",
-    email: "noida@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "12:00 PM",
     startingTariff: "₹8,500 / night",
@@ -86,7 +85,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Warm oak paneling, crisp Egyptian cotton linens, a sculptural writing desk, and rainfall marble bath crafted for serene business or leisure stays.",
         highlights: ["Work desk & ergonomic seating", "Rain shower & bespoke bath botanicals", "Smart lighting scenes"],
-        image: MEDIA.suiteTimberWarm,
+        image: "/images/hotels/nimantran-hotels-and-suites/room-1.jpg",
       },
       {
         id: "nimantran-executive-suite",
@@ -100,7 +99,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Generous suite featuring a separate sitting salon for private meetings, walk-in wardrobe, espresso station, and tranquil twilight ambiance.",
         highlights: ["Separate living parlor", "Complimentary evening lounge refreshments", "Deep soaking tub"],
-        image: MEDIA.suiteClassicKing,
+        image: "/images/hotels/nimantran-hotels-and-suites/room-2.jpg",
       },
       {
         id: "nimantran-presidential-suite",
@@ -114,7 +113,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Our flagship residence tailored for diplomatic stays, bridal preparations, and extended executive visits with a four-seat dining lounge and private butler service.",
         highlights: ["Private dining alcove", "Dedicated butler & chauffeur option", "Connecting room option"],
-        image: MEDIA.suiteReflectionPool,
+        image: "/images/hotels/nimantran-hotels-and-suites/room-3.jpg",
       },
     ],
     dining: {
@@ -133,27 +132,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.grandHotelReflection,
-        alt: "Nimantran Hotels & Suites exterior in Noida",
-        caption: "Arrival facade · Noida",
+        src: "/images/hotels/nimantran-hotels-and-suites/hero.jpg",
+        alt: "Illuminated arrival desk at Nimantran Hotels & Suites in Noida",
+        caption: "Reception pavilion · Noida",
         category: "Noida",
       },
       {
-        src: MEDIA.marbleLobbyLounge,
-        alt: "Marble reception and concierge lounge",
-        caption: "Reception pavilion",
+        src: "/images/hotels/nimantran-hotels-and-suites/story.jpg",
+        alt: "Curated arrival lounge seating with mandala wall art",
+        caption: "Signature lounge salon",
         category: "Noida",
       },
       {
-        src: MEDIA.suiteTimberWarm,
-        alt: "Atelier Deluxe Room bedroom interior",
-        caption: "Atelier Deluxe Room",
+        src: "/images/hotels/nimantran-hotels-and-suites/gallery-1.jpg",
+        alt: "Private balcony sit-out overlooking courtyard swimming pool",
+        caption: "Pool-view private veranda",
         category: "Noida",
       },
       {
-        src: MEDIA.executiveConference,
-        alt: "Boardroom table for corporate meetings",
-        caption: "Executive boardroom",
+        src: "/images/hotels/nimantran-hotels-and-suites/gallery-2.jpg",
+        alt: "Warm executive wood-paneled suite bedroom",
+        caption: "Executive timber studio",
+        category: "Noida",
+      },
+      {
+        src: "/images/hotels/nimantran-hotels-and-suites/gallery-3.jpg",
+        alt: "Pool-facing suite bedroom with evening city view",
+        caption: "Poolside guestroom",
+        category: "Noida",
+      },
+      {
+        src: "/images/hotels/nimantran-hotels-and-suites/gallery-4.jpg",
+        alt: "Intimate in-suite dining alcove at Nimantran Noida",
+        caption: "Private suite dining nook",
         category: "Noida",
       },
     ],
@@ -176,8 +187,8 @@ export const HOTELS: Hotel[] = [
     name: "Trinantara Resort & Spa",
     tagline: "Poolside cottages, lush orchard lawns, and unhurried stillness near Jim Corbett.",
     shortHighlight: "Premier garden cottages, plunge pool suites & Trinantara Cloves dining.",
-    heroImage: MEDIA.heroResortTwilight,
-    storyImage: MEDIA.boutiquePoolCourtyard,
+    heroImage: "/images/hotels/trinantara-resort-and-spa/hero.jpg",
+    storyImage: "/images/hotels/trinantara-resort-and-spa/story.jpg",
     storyHeadline: "The best moments",
     storyHeadlineAccent: "take their time.",
     storyParagraphs: [
@@ -185,8 +196,8 @@ export const HOTELS: Hotel[] = [
       "Thoughtfully planned across Premium Rooms, Premier Cottages, and expansive Family Plunge Pool Suites, the estate anchors slow family getaways, jungle safaris, and grand lawn weddings around the warmth of Trinantara Cloves.",
     ],
     address: "Khempur Gebua Village, Kaladhungi, Ramnagar, Jim Corbett, Uttarakhand 263140",
-    phone: "+91 70880 17026",
-    email: "trinantara@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹11,500 / night",
@@ -217,7 +228,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Spacious sunlit rooms opening towards the central pool or orchard greens, crafted with king-size beds, plush sitting corners, and refined natural textures.",
         highlights: ["Pool or forest-facing balcony", "Handpicked herbal tea station", "King-size plush bedding"],
-        image: MEDIA.suiteClassicKing,
+        image: "/images/hotels/trinantara-resort-and-spa/room-1.jpg",
       },
       {
         id: "trinantara-premier-cottage",
@@ -231,7 +242,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Standalone garden-facing cottage rooms offering deep privacy, timber verandas for morning birdwatching, and serene proximity to walking paths.",
         highlights: ["Private garden veranda", "Standalone cottage serenity", "Indoor lounge alcove"],
-        image: MEDIA.hillsideCottage,
+        image: "/images/hotels/trinantara-resort-and-spa/room-2.jpg",
       },
       {
         id: "trinantara-plunge-pool",
@@ -245,7 +256,7 @@ export const HOTELS: Hotel[] = [
         description:
           "A multi-generational retreat featuring two king-size beds, dual vanity bath spaces, and an exclusive enclosed plunge pool deck made for unhurried family mornings.",
         highlights: ["Private enclosed plunge pool", "Two king bedrooms & dual baths", "Dedicated deck loungers"],
-        image: MEDIA.tropicalVillaPool,
+        image: "/images/hotels/trinantara-resort-and-spa/room-3.jpg",
       },
     ],
     dining: {
@@ -264,27 +275,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.heroResortTwilight,
-        alt: "Trinantara Resort & Spa illuminated outdoor pool at sunset",
+        src: "/images/hotels/trinantara-resort-and-spa/hero.jpg",
+        alt: "Trinantara Resort & Spa illuminated swimming pool and cottages at dusk",
         caption: "Evening reflection pool · Trinantara",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.boutiquePoolCourtyard,
-        alt: "Courtyard pool deck at twilight",
-        caption: "Poolside serenity",
+        src: "/images/hotels/trinantara-resort-and-spa/story.jpg",
+        alt: "Forest cottages at twilight in Trinantara Resort & Spa",
+        caption: "Garden cottages at dusk",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.tropicalVillaPool,
-        alt: "Private plunge pool cottage terrace",
-        caption: "Family Plunge Pool deck",
+        src: "/images/hotels/trinantara-resort-and-spa/gallery-1.jpg",
+        alt: "Private plunge pool terrace surrounded by lush hedges",
+        caption: "Private Plunge Pool terrace",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.fineDiningGreen,
-        alt: "Botanical dining room at Trinantara Cloves",
-        caption: "Trinantara Cloves dining room",
+        src: "/images/hotels/trinantara-resort-and-spa/gallery-2.jpg",
+        alt: "Dining pavilion at Trinantara Resort & Spa",
+        caption: "Trinantara Cloves dining deck",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/trinantara-resort-and-spa/gallery-3.jpg",
+        alt: "Chandelier-draped outdoor wedding pavilion at Trinantara",
+        caption: "Evening celebration lawn",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/trinantara-resort-and-spa/gallery-4.jpg",
+        alt: "Poolside festive mandap setup at Trinantara",
+        caption: "Poolside celebration courtyard",
         category: "Jim Corbett",
       },
     ],
@@ -307,8 +330,8 @@ export const HOTELS: Hotel[] = [
     name: "The Hridayesh Wilderness Resort",
     tagline: "Expansive wilderness villas beside the Kosi river valley and deep sal forests.",
     shortHighlight: "Sprawling wilderness villas, Kosi breeze lawns & holistic spa retreats.",
-    heroImage: MEDIA.architecturalVilla,
-    storyImage: MEDIA.mistyForestCanopy,
+    heroImage: "/images/hotels/the-hridayesh-wilderness-resort/hero.jpg",
+    storyImage: "/images/hotels/the-hridayesh-wilderness-resort/story.jpg",
     storyHeadline: "Grandeur shaped by",
     storyHeadlineAccent: "forest silence.",
     storyParagraphs: [
@@ -316,8 +339,8 @@ export const HOTELS: Hotel[] = [
       "Every villa path winds past flowering frangipani groves toward the freeform swimming pool, holistic wellness pavilion, and open-air dining decks cooled by breezes off the Kosi valley.",
     ],
     address: "Dhikuli Village, Ramnagar, Jim Corbett, Uttarakhand 244715",
-    phone: "+91 70880 17026",
-    email: "hridayesh@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹13,500 / night",
@@ -348,7 +371,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Low-rise stone and timber villas tucked along quiet garden lanes with private swing sit-outs and sunlit dressing suites.",
         highlights: ["Private front patio", "High timber ceiling", "Orchard canopy views"],
-        image: MEDIA.suiteStoneWood,
+        image: "/images/hotels/the-hridayesh-wilderness-resort/room-1.jpg",
       },
       {
         id: "hridayesh-pool-suite",
@@ -362,7 +385,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Steps from the resort pool, pairing handcrafted four-poster beds with a generous day-bed veranda and rain-shower garden courtyard.",
         highlights: ["Direct pool courtyard access", "Handcrafted four-poster bed", "Outdoor shower alcove"],
-        image: MEDIA.suiteBalconyView,
+        image: "/images/hotels/the-hridayesh-wilderness-resort/room-2.jpg",
       },
       {
         id: "hridayesh-presidential-villa",
@@ -376,7 +399,7 @@ export const HOTELS: Hotel[] = [
         description:
           "An expansive private sanctuary with an individual heated plunge pool, dining gazebo, and bespoke wilderness butler care.",
         highlights: ["Private plunge pool & gazebo", "Separate dining & lounge wing", "Complimentary safari hamper"],
-        image: MEDIA.poolsideLoungers,
+        image: "/images/hotels/the-hridayesh-wilderness-resort/room-3.jpg",
       },
     ],
     dining: {
@@ -395,27 +418,45 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.architecturalVilla,
-        alt: "Villa estate and manicured garden at The Hridayesh Wilderness Resort",
-        caption: "Wilderness villa lawns · Dhikuli",
+        src: "/images/hotels/the-hridayesh-wilderness-resort/hero.jpg",
+        alt: "Villa cottages and manicured twilight lawn dining at The Hridayesh Wilderness Resort",
+        caption: "Wilderness villa lawns at dusk · Dhikuli",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.mistyForestCanopy,
-        alt: "Sal forest mist surrounding Dhikuli Corbett",
-        caption: "Morning forest edge",
+        src: "/images/hotels/the-hridayesh-wilderness-resort/story.jpg",
+        alt: "Signature arched window cottage room at The Hridayesh",
+        caption: "Arched cottage sanctuary",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.corbettSafariWilderness,
-        alt: "Corbett wildlife trail scenery",
-        caption: "Dawn safari expedition",
+        src: "/images/hotels/the-hridayesh-wilderness-resort/gallery-1.jpg",
+        alt: "Aaranya fine-dining restaurant hall with architectural center pillar",
+        caption: "Aaranya Dining Pavilion",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.poolsideLoungers,
-        alt: "Resort pool terrace and loungers",
-        caption: "Central lagoon pool",
+        src: "/images/hotels/the-hridayesh-wilderness-resort/gallery-2.jpg",
+        alt: "Poolside floral celebration canopies at The Hridayesh",
+        caption: "Poolside wedding celebration deck",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/the-hridayesh-wilderness-resort/gallery-3.jpg",
+        alt: "Pillarless convention and banquet ballroom at The Hridayesh",
+        caption: "Darbar Banquet & Conference Hall",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/the-hridayesh-wilderness-resort/gallery-4.jpg",
+        alt: "Evening lounge bar and spirits salon",
+        caption: "Wilderness lounge bar",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/the-hridayesh-wilderness-resort/gallery-5.jpg",
+        alt: "Couples Ayurvedic therapy pavilion at Prana Spa",
+        caption: "Ayurvedic therapy suite · Prana Spa",
         category: "Jim Corbett",
       },
     ],
@@ -438,8 +479,8 @@ export const HOTELS: Hotel[] = [
     name: "Paati Fort Estate Resort",
     tagline: "Heritage stone ramparts overlooking emerald Kumaon valley ridges.",
     shortHighlight: "Hilltop stone architecture, valley infinity terraces & starlit fort courtyards.",
-    heroImage: MEDIA.estateLawnFacade,
-    storyImage: MEDIA.rajasthanRoyalArch,
+    heroImage: "/images/hotels/paati-fort-estate-resort/hero.jpg",
+    storyImage: "/images/hotels/paati-fort-estate-resort/story.jpg",
     storyHeadline: "Crafted in stone",
     storyHeadlineAccent: "above the valley.",
     storyParagraphs: [
@@ -447,8 +488,8 @@ export const HOTELS: Hotel[] = [
       "Hand-dressed stonework, archways, and terraced lawns lend every morning tea and twilight celebration the timeless gravitas of a mountain stronghold.",
     ],
     address: "Paati Estate Ridge, Mohan–Ramnagar Corridor, Jim Corbett Region, Uttarakhand",
-    phone: "+91 70880 17026",
-    email: "paatifort@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹12,800 / night",
@@ -479,7 +520,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Arched windows, cool quarry stone walls, and handcrafted brass accents opening onto tranquil fort gardens.",
         highlights: ["Heritage stonework alcove", "Private sit-out balcony", "Heated winter comfort"],
-        image: MEDIA.suiteEstateInterior,
+        image: "/images/hotels/paati-fort-estate-resort/room-1.jpg",
       },
       {
         id: "paati-valley-suite",
@@ -493,7 +534,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Corner ridge suites framed by wide bay windows where valley clouds drift lazily beneath your morning balcony.",
         highlights: ["Panoramic bay daybed", "Soaking tub with valley light", "Curated library shelf"],
-        image: MEDIA.suiteReflectionPool,
+        image: "/images/hotels/paati-fort-estate-resort/room-2.jpg",
       },
       {
         id: "paati-estate-pavilion",
@@ -507,7 +548,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Occupying the highest bastion of the estate with a sprawling private sunset terrace ideal for intimate celebrations or tranquil retreats.",
         highlights: ["Private rampart sunset deck", "Bespoke private dining setup", "Artisan wool textiles"],
-        image: MEDIA.infinityPoolSky,
+        image: "/images/hotels/paati-fort-estate-resort/room-3.jpg",
       },
     ],
     dining: {
@@ -526,21 +567,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.estateLawnFacade,
-        alt: "Paati Fort Estate Resort stone estate and lawns",
-        caption: "Ridge estate arrival · Jim Corbett",
+        src: "/images/hotels/paati-fort-estate-resort/hero.jpg",
+        alt: "Starlit twilight over ridge cottages and courtyard at Paati Fort Estate Resort",
+        caption: "Starlit estate courtyard · Paati Fort",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.infinityPoolSky,
-        alt: "Infinity pool reflecting twilight skies",
-        caption: "Valley infinity terrace",
+        src: "/images/hotels/paati-fort-estate-resort/story.jpg",
+        alt: "Sunset gazebo overlooking forested foothills",
+        caption: "Twilight valley gazebo",
         category: "Jim Corbett",
       },
       {
-        src: MEDIA.suiteEstateInterior,
-        alt: "Heritage suite with warm brass lighting",
-        caption: "Heritage Stone Room",
+        src: "/images/hotels/paati-fort-estate-resort/gallery-1.jpg",
+        alt: "Reflection terrace deck facing glowing mountain sunset",
+        caption: "Sunset sky deck",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/paati-fort-estate-resort/gallery-2.jpg",
+        alt: "Panoramic green valley and Himalayan foothills overlook",
+        caption: "Panoramic valley vista",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/paati-fort-estate-resort/gallery-3.jpg",
+        alt: "Gabled cottages and landscaped lawn at Paati Fort",
+        caption: "Cottage lawn court",
+        category: "Jim Corbett",
+      },
+      {
+        src: "/images/hotels/paati-fort-estate-resort/gallery-4.jpg",
+        alt: "Golden sunrise along elevated ridge balcony walkway",
+        caption: "Ridge horizon walkway",
         category: "Jim Corbett",
       },
     ],
@@ -563,8 +622,8 @@ export const HOTELS: Hotel[] = [
     name: "Hotel Holy Vivasa",
     tagline: "Sacred calm, rooftop river air, and holistic hospitality in Rishikesh.",
     shortHighlight: "Rooftop meditation terraces, sattvic dining & serene boutique rooms.",
-    heroImage: MEDIA.rishikeshRiverfront,
-    storyImage: MEDIA.boutiqueLobby,
+    heroImage: "/images/hotels/hotel-holy-vivasa/hero.jpg",
+    storyImage: "/images/hotels/hotel-holy-vivasa/story.jpg",
     storyHeadline: "Serenity woven into",
     storyHeadlineAccent: "every breath.",
     storyParagraphs: [
@@ -572,8 +631,8 @@ export const HOTELS: Hotel[] = [
       "Begin mornings on sunlit rooftop yoga terraces before exploring river trails, returning to warm sandalwood-scented interiors and restorative Ayurvedic dining.",
     ],
     address: "Tapovan–Haridwar Bypass Sanctuary Road, Rishikesh, Uttarakhand 249192",
-    phone: "+91 70880 17026",
-    email: "holyvivasa@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹7,800 / night",
@@ -604,7 +663,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Soft alabaster walls, natural rattan textures, and quiet acoustic glazing designed for deep restorative sleep after river excursions.",
         highlights: ["Organic cotton bedding", "Herbal infusion bar", "Balcony seating"],
-        image: MEDIA.suiteStoneWood,
+        image: "/images/hotels/hotel-holy-vivasa/room-1.jpg",
       },
       {
         id: "vivasa-foothill-suite",
@@ -618,7 +677,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Dedicated floor-cushion meditation alcove bathed in morning sun, paired with a serene sitting lounge and spa-inspired limestone bath.",
         highlights: ["Private meditation corner", "Aromatic diffuser menu", "Extended foothill balcony"],
-        image: MEDIA.suiteTimberWarm,
+        image: "/images/hotels/hotel-holy-vivasa/room-2.jpg",
       },
       {
         id: "vivasa-family-sanctuary",
@@ -632,7 +691,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Designed for multi-generational spiritual pilgrimages and family wellness retreats, offering spacious shared living warmth.",
         highlights: ["Dual bedrooms & baths", "Shared family dining lounge", "Priority ghat concierge"],
-        image: MEDIA.suiteClassicKing,
+        image: "/images/hotels/hotel-holy-vivasa/room-3.jpg",
       },
     ],
     dining: {
@@ -651,21 +710,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.rishikeshRiverfront,
-        alt: "Sacred emerald waters of Rishikesh",
-        caption: "Sacred river horizon · Rishikesh",
+        src: "/images/hotels/hotel-holy-vivasa/hero.jpg",
+        alt: "Sunset rooftop swimming pool at Hotel Holy Vivasa in Rishikesh",
+        caption: "Rooftop sunset pool · Rishikesh",
         category: "Rishikesh",
       },
       {
-        src: MEDIA.riverYogaCalm,
-        alt: "Dawn meditative river calm in Rishikesh",
-        caption: "Morning stillness by the ghats",
+        src: "/images/hotels/hotel-holy-vivasa/story.jpg",
+        alt: "Glass conservatory rooftop terrace dining lounge",
+        caption: "Glasshouse Skybar terrace",
         category: "Rishikesh",
       },
       {
-        src: MEDIA.spaBotanicalStones,
-        alt: "Ayurvedic stone wellness treatment",
-        caption: "Ayurvedic therapy suite",
+        src: "/images/hotels/hotel-holy-vivasa/gallery-1.jpg",
+        alt: "Open-air rooftop dining pavilion overlooking Rishikesh hills",
+        caption: "Foothill sky lounge",
+        category: "Rishikesh",
+      },
+      {
+        src: "/images/hotels/hotel-holy-vivasa/gallery-2.jpg",
+        alt: "Convention and celebration banquet hall at Hotel Holy Vivasa",
+        caption: "Grand celebration & MICE hall",
+        category: "Rishikesh",
+      },
+      {
+        src: "/images/hotels/hotel-holy-vivasa/gallery-3.jpg",
+        alt: "Vegetarian buffet table at Hotel Holy Vivasa restaurant",
+        caption: "Satvik & Herb Table buffet",
+        category: "Rishikesh",
+      },
+      {
+        src: "/images/hotels/hotel-holy-vivasa/gallery-4.jpg",
+        alt: "Italian marble vanity and illuminated bath mirror",
+        caption: "Suite bath interiors",
         category: "Rishikesh",
       },
     ],
@@ -688,8 +765,8 @@ export const HOTELS: Hotel[] = [
     name: "Moha Resort",
     tagline: "A secluded orchard and river-breeze sanctuary tucked inside Rishikesh's green valley.",
     shortHighlight: "Orchard garden cottages, outdoor plunge pool & forested nature trails.",
-    heroImage: MEDIA.riverYogaCalm,
-    storyImage: MEDIA.courtyardGarden,
+    heroImage: "/images/hotels/moha-resort/hero.jpg",
+    storyImage: "/images/hotels/moha-resort/hero.jpg",
     storyHeadline: "Unhurried days in",
     storyHeadlineAccent: "emerald stillness.",
     storyParagraphs: [
@@ -697,8 +774,8 @@ export const HOTELS: Hotel[] = [
       "Wake to birdsong across manicured garden paths, unwind beside the sunlit swimming pool, and gather at dusk around lantern-lit courtyard tables.",
     ],
     address: "Mohanchatti–Neelkanth Valley Road, Rishikesh, Uttarakhand 249304",
-    phone: "+91 70880 17026",
-    email: "moha@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹9,600 / night",
@@ -729,7 +806,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Earthy stone and cedar cottages surrounded by flowering shrubs with private sit-outs for slow mountain breakfasts.",
         highlights: ["Private garden veranda", "Handwoven valley textiles", "Rain shower"],
-        image: MEDIA.hillsideCottage,
+        image: "/images/hotels/moha-resort/hero.jpg",
       },
       {
         id: "moha-valley-pavilion",
@@ -743,7 +820,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Expansive glass-front pavilions bringing emerald forest slopes indoors alongside generous lounge seating.",
         highlights: ["Floor-to-ceiling valley glass", "Deep veranda swing", "Artisanal tea tray"],
-        image: MEDIA.suiteBalconyView,
+        image: "/images/hotels/moha-resort/hero.jpg",
       },
       {
         id: "moha-private-villa",
@@ -757,7 +834,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Elevated corner villa suited for families or intimate wellness cohorts seeking uninterrupted forest horizons.",
         highlights: ["Two serene bedrooms", "Elevated sunset terrace", "Private dining option"],
-        image: MEDIA.contemporaryEstate,
+        image: "/images/hotels/moha-resort/hero.jpg",
       },
     ],
     dining: {
@@ -776,21 +853,9 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.courtyardGarden,
-        alt: "Botanical garden walkways at Moha Resort Rishikesh",
-        caption: "Orchard garden path · Moha Resort",
-        category: "Rishikesh",
-      },
-      {
-        src: MEDIA.himalayanRiverValley,
-        alt: "Mountain stream flowing past green valleys",
-        caption: "Valley creek trail",
-        category: "Rishikesh",
-      },
-      {
-        src: MEDIA.sunsetResortPool,
-        alt: "Outdoor swimming pool framed by green canopies",
-        caption: "Sunlit valley pool",
+        src: "/images/hotels/moha-resort/hero.jpg",
+        alt: "Twilight riverside cottages and lantern-lit promenade at Moha Resort, Rishikesh",
+        caption: "Riverside twilight promenade · Moha Resort",
         category: "Rishikesh",
       },
     ],
@@ -813,8 +878,8 @@ export const HOTELS: Hotel[] = [
     name: "Royal Pine Resort",
     tagline: "Timber verandas, mountain fog, and fireside repose amidst Kasauli's cedar ridges.",
     shortHighlight: "Deodar pine balconies, crisp mountain air & valley sunset terraces.",
-    heroImage: MEDIA.pineSanctuary,
-    storyImage: MEDIA.hillsideCottage,
+    heroImage: "/images/hotels/royal-pine-resort/hero.jpg",
+    storyImage: "/images/hotels/royal-pine-resort/story.jpg",
     storyHeadline: "Where pine mist",
     storyHeadlineAccent: "meets hearthlight.",
     storyParagraphs: [
@@ -822,8 +887,8 @@ export const HOTELS: Hotel[] = [
       "Sip first-flush Kangra tea on timber balconies as valley clouds drift below, spend afternoons walking shaded bridle trails, and gather around crackling mountain hearths at nightfall.",
     ],
     address: "Old Kasauli Pine Ridge Road, Dist. Solan, Himachal Pradesh 173204",
-    phone: "+91 70880 17026",
-    email: "royalpine@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹9,200 / night",
@@ -854,7 +919,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Warm oak wainscoting, plush wool throws, and glass doors opening onto pine-scented mountain air.",
         highlights: ["Heated winter climate control", "Private pine veranda", "Artisan tea & French press"],
-        image: MEDIA.suiteTimberWarm,
+        image: "/images/hotels/royal-pine-resort/room-1.jpg",
       },
       {
         id: "kasauli-mist-cottage",
@@ -868,7 +933,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Standalone slope cottage featuring cozy fireside seating and wide picture windows facing evening valley sunsets.",
         highlights: ["Private hillside deck", "Cozy reading nook", "Panoramic sunset aspect"],
-        image: MEDIA.hillsideCottage,
+        image: "/images/hotels/royal-pine-resort/room-2.jpg",
       },
       {
         id: "kasauli-royal-attic",
@@ -882,7 +947,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Sloping timber rafters, sky-lit sitting lounge, and twin sleeping alcoves crafted for memorable mountain family stays.",
         highlights: ["Cathedral timber ceilings", "Elevated panoramic deck", "Ideal for families of four"],
-        image: MEDIA.suiteClassicKing,
+        image: "/images/hotels/royal-pine-resort/room-3.jpg",
       },
     ],
     dining: {
@@ -901,21 +966,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.pineSanctuary,
-        alt: "Royal Pine Resort perched among cedar slopes in Kasauli",
-        caption: "Cedar canopy ridge · Kasauli",
+        src: "/images/hotels/royal-pine-resort/hero.jpg",
+        alt: "Royal Pine Resort illuminated across Kasauli pine hills at nightfall",
+        caption: "Dusk hillside estate · Kasauli",
         category: "Kasauli",
       },
       {
-        src: MEDIA.hillsideCottage,
-        alt: "Timber cottage overlooking misty valley",
-        caption: "Mist Valley Cottage",
+        src: "/images/hotels/royal-pine-resort/story.jpg",
+        alt: "Sunlit bamboo-blind glass conservatory lounge at Royal Pine Resort",
+        caption: "Glass pine conservatory",
         category: "Kasauli",
       },
       {
-        src: MEDIA.upscaleEveningDining,
-        alt: "Warm evening dining atmosphere",
-        caption: "Fireside supper at Deodar Veranda",
+        src: "/images/hotels/royal-pine-resort/gallery-1.jpg",
+        alt: "Open-air wrought-iron dining terrace overlooking Kasauli valleys",
+        caption: "Valley terrace dining table",
+        category: "Kasauli",
+      },
+      {
+        src: "/images/hotels/royal-pine-resort/gallery-2.jpg",
+        alt: "Starlit outdoor courtyard lounge with fairy lights",
+        caption: "Evening terrace lounge",
+        category: "Kasauli",
+      },
+      {
+        src: "/images/hotels/royal-pine-resort/gallery-3.jpg",
+        alt: "Timber suite study alcove and seating at Royal Pine",
+        caption: "Pine suite living bay",
+        category: "Kasauli",
+      },
+      {
+        src: "/images/hotels/royal-pine-resort/gallery-4.jpg",
+        alt: "Golden hour twin bedroom opening to ridge terrace",
+        caption: "Sunset balcony wing",
         category: "Kasauli",
       },
     ],
@@ -938,8 +1021,8 @@ export const HOTELS: Hotel[] = [
     name: "Kailasha Himalayan Village Resort",
     tagline: "Handcrafted cedar chalets beside snow-fed streams in the Parvati Valley.",
     shortHighlight: "Deodar village chalets, glacier views & riverside Parvati serenity.",
-    heroImage: MEDIA.himalayanPeaks,
-    storyImage: MEDIA.mountainChalet,
+    heroImage: "/images/hotels/kailasha-himalayan-village-resort/hero.jpg",
+    storyImage: "/images/hotels/kailasha-himalayan-village-resort/story.jpg",
     storyHeadline: "High mountain soul,",
     storyHeadlineAccent: "timeless timber craft.",
     storyParagraphs: [
@@ -947,8 +1030,8 @@ export const HOTELS: Hotel[] = [
       "Surrounded by cedar groves, rushing glacial waters, and towering alpine ridges, every stay unfolds to the crisp rhythm of mountain mornings and crackling wood fires.",
     ],
     address: "Parvati Riverbank Enclave, Kasol–Manikaran Road, Kullu, Himachal Pradesh 175105",
-    phone: "+91 70880 17026",
-    email: "kailasha@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹8,900 / night",
@@ -979,7 +1062,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Scented Himalayan cedar paneling, woven Kullu shawls, and private sunlit balconies overlooking forested cliffs.",
         highlights: ["Handcrafted cedar joinery", "Thermal heating & wool throws", "Private forest balcony"],
-        image: MEDIA.mountainChalet,
+        image: "/images/hotels/kailasha-himalayan-village-resort/room-1.jpg",
       },
       {
         id: "kailasha-river-chalet",
@@ -993,7 +1076,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Elevated river-facing chalet where turquoise glacier currents wind beneath mist-draped cedar canopies.",
         highlights: ["Direct river panorama", "Separate lounge deck", "Artisan wool rug interiors"],
-        image: MEDIA.suiteStoneWood,
+        image: "/images/hotels/kailasha-himalayan-village-resort/room-2.jpg",
       },
       {
         id: "kailasha-duplex-villa",
@@ -1007,7 +1090,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Two-level mountain residence featuring an upper loft bedroom beneath slanted wooden eaves and private valley balcony.",
         highlights: ["Two-level family chalet", "Panoramic snow-peak terrace", "Private bonfire seating option"],
-        image: MEDIA.himalayanRiverValley,
+        image: "/images/hotels/kailasha-himalayan-village-resort/room-3.jpg",
       },
     ],
     dining: {
@@ -1026,21 +1109,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.himalayanPeaks,
-        alt: "Snow peaks rising above Kasol valley",
-        caption: "High valley peaks · Kasol",
+        src: "/images/hotels/kailasha-himalayan-village-resort/hero.jpg",
+        alt: "Kathkuniya stone and deodar towers rising into Kasol pine canopy",
+        caption: "Kath-Kuni machan towers · Kasol",
         category: "Kasol",
       },
       {
-        src: MEDIA.mountainChalet,
-        alt: "Deodar timber chalet in mountain woods",
-        caption: "Kath-Kuni chalet architecture",
+        src: "/images/hotels/kailasha-himalayan-village-resort/story.jpg",
+        alt: "Main stone and timber lodge reception entrance in Kasol",
+        caption: "Heritage timber lodge",
         category: "Kasol",
       },
       {
-        src: MEDIA.himalayanRiverValley,
-        alt: "Parvati river rocks and pine valley",
-        caption: "Glacial snowmelt stream",
+        src: "/images/hotels/kailasha-himalayan-village-resort/gallery-1.jpg",
+        alt: "Deodar wood sitting parlor with brass chandelier",
+        caption: "Machan living parlor",
+        category: "Kasol",
+      },
+      {
+        src: "/images/hotels/kailasha-himalayan-village-resort/gallery-2.jpg",
+        alt: "Slate-roofed private garden cottage surrounded by lawns",
+        caption: "Garden cottage lawn",
+        category: "Kasol",
+      },
+      {
+        src: "/images/hotels/kailasha-himalayan-village-resort/gallery-3.jpg",
+        alt: "Himachali wood-paneled dining restaurant at Kailasha",
+        caption: "Parvati Hearth dining room",
+        category: "Kasol",
+      },
+      {
+        src: "/images/hotels/kailasha-himalayan-village-resort/gallery-4.jpg",
+        alt: "Aerial courtyard view across slate rooftops and pine slopes",
+        caption: "Courtyard overlooking pine valley",
         category: "Kasol",
       },
     ],
@@ -1063,8 +1164,8 @@ export const HOTELS: Hotel[] = [
     name: "Bhairavgarh Palace Resort",
     tagline: "Hilltop Mewari palace elegance commanding panoramic Aravalli sunsets.",
     shortHighlight: "Royal Aravalli hilltop suites, terrace pool & grand palace weddings.",
-    heroImage: MEDIA.udaipurPalace,
-    storyImage: MEDIA.rajasthanRoyalArch,
+    heroImage: "/images/hotels/bhairavgarh-palace-resort/hero.jpg",
+    storyImage: "/images/hotels/bhairavgarh-palace-resort/story.jpg",
     storyHeadline: "Elevated above",
     storyHeadlineAccent: "royal horizons.",
     storyParagraphs: [
@@ -1072,8 +1173,8 @@ export const HOTELS: Hotel[] = [
       "From sunrise chai along carved terrace arches to spectacular destination weddings framed by amber Aravalli skies, every stay feels effortlessly ceremonial.",
     ],
     address: "Maharana Pratap Khel Gaon Hilltop, Chitrakoot Nagar, Udaipur, Rajasthan 313001",
-    phone: "+91 70880 17026",
-    email: "bhairavgarh@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹14,200 / night",
@@ -1104,7 +1205,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Hand-painted miniature motifs, carved sandstone arches, and plush upholstered window jharokhas overlooking the courtyard gardens.",
         highlights: ["Traditional jharokha window seat", "Handcrafted marble vanity", "Courtyard light"],
-        image: MEDIA.suiteEstateInterior,
+        image: "/images/hotels/bhairavgarh-palace-resort/room-1.jpg",
       },
       {
         id: "bhairavgarh-aravalli-suite",
@@ -1118,7 +1219,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Commanding hilltop suites pairing four-poster elegance with a separate sitting salon and sweeping private sunset terrace.",
         highlights: ["Elevated sunset balcony", "Separate royal salon", "Freestanding soaking bath"],
-        image: MEDIA.suiteReflectionPool,
+        image: "/images/hotels/bhairavgarh-palace-resort/room-2.jpg",
       },
       {
         id: "bhairavgarh-maharaja-suite",
@@ -1132,7 +1233,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Our pinnacle royal residence crafted for bridal suites and sovereign getaways, featuring grand arched terraces and dedicated hospitality.",
         highlights: ["Expansive private terrace", "Royal reception parlor", "Dedicated wedding & VIP valet"],
-        image: MEDIA.udaipurHeritageView,
+        image: "/images/hotels/bhairavgarh-palace-resort/room-3.jpg",
       },
     ],
     dining: {
@@ -1151,27 +1252,39 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.udaipurPalace,
-        alt: "Bhairavgarh Palace architecture at dusk in Udaipur",
+        src: "/images/hotels/bhairavgarh-palace-resort/hero.jpg",
+        alt: "Bhairavgarh Palace Resort domes and sunset celebration lawn in Udaipur",
         caption: "Hilltop palace silhouette · Udaipur",
         category: "Udaipur",
       },
       {
-        src: MEDIA.rajasthanRoyalArch,
-        alt: "Carved sandstone arches inside Bhairavgarh Palace",
-        caption: "Mewari sandstone colonnade",
+        src: "/images/hotels/bhairavgarh-palace-resort/story.jpg",
+        alt: "Sunlit Darbar dining hall opening onto terrace swimming pool",
+        caption: "Poolside dining veranda",
         category: "Udaipur",
       },
       {
-        src: MEDIA.weddingBanquet,
-        alt: "Palatial floral celebration banquet",
-        caption: "Darbar celebration setup",
+        src: "/images/hotels/bhairavgarh-palace-resort/gallery-1.jpg",
+        alt: "Corner heritage suite opening onto terraced Aravalli lawn",
+        caption: "Panorama Palace Suite",
         category: "Udaipur",
       },
       {
-        src: MEDIA.infinityPoolSky,
-        alt: "Hilltop terrace reflection pool",
-        caption: "Aravalli terrace pool",
+        src: "/images/hotels/bhairavgarh-palace-resort/gallery-2.jpg",
+        alt: "Private balcony terrace overlooking Aravalli hills at Bhairavgarh",
+        caption: "Aravalli terrace suite",
+        category: "Udaipur",
+      },
+      {
+        src: "/images/hotels/bhairavgarh-palace-resort/gallery-3.jpg",
+        alt: "Sunset celebration terrace beneath scalloped palace arches",
+        caption: "Twilight palace sangeet terrace",
+        category: "Udaipur",
+      },
+      {
+        src: "/images/hotels/bhairavgarh-palace-resort/gallery-4.jpg",
+        alt: "Traditional Mewari wedding rituals at Bhairavgarh Palace",
+        caption: "Sacred Mewari vows",
         category: "Udaipur",
       },
     ],
@@ -1194,8 +1307,8 @@ export const HOTELS: Hotel[] = [
     name: "Brahma Niwas Hotel",
     tagline: "Intimate lakeside charm, heritage balconies, and quiet Udaipur mornings.",
     shortHighlight: "Boutique heritage suites near Swaroop Sagar & Fateh Sagar lakes.",
-    heroImage: MEDIA.udaipurHeritageView,
-    storyImage: MEDIA.boutiqueLobby,
+    heroImage: "/images/hotels/brahma-niwas-hotel/hero.jpg",
+    storyImage: "/images/hotels/brahma-niwas-hotel/story.jpg",
     storyHeadline: "Soulful stillness near",
     storyHeadlineAccent: "Udaipur's old lakes.",
     storyParagraphs: [
@@ -1203,8 +1316,8 @@ export const HOTELS: Hotel[] = [
       "Whitewashed plaster curves, cool terrazzo floors, and shaded rooftop dining make it a cherished base for slow heritage wanders, romantic escapes, and intimate celebrations.",
     ],
     address: "Swaroop Sagar–Fateh Sagar Link Avenue, Udaipur, Rajasthan 313001",
-    phone: "+91 70880 17026",
-    email: "brahmaniwas@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "1:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹8,800 / night",
@@ -1235,7 +1348,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Chiseled marble accents, indigo block-printed linens, and peaceful sunlit windows crafted for intimate city stays.",
         highlights: ["Block-printed cottons", "Quiet inner courtyard view", "Curated tea tray"],
-        image: MEDIA.suiteClassicKing,
+        image: "/images/hotels/brahma-niwas-hotel/room-1.jpg",
       },
       {
         id: "brahma-jharokha-suite",
@@ -1249,7 +1362,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Romantic carved bay window seat drenched in morning light with serene glimpses toward Udaipur's lakeside skyline.",
         highlights: ["Signature jharokha daybed", "Spacious marble bath", "Sunset sky visibility"],
-        image: MEDIA.suiteBalconyView,
+        image: "/images/hotels/brahma-niwas-hotel/room-2.jpg",
       },
       {
         id: "brahma-niwas-royal",
@@ -1263,7 +1376,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Connected boutique elegance ideal for friends and families exploring Udaipur's palaces, bazaars, and evening ghats.",
         highlights: ["Generous dual-zone living", "Private sunset sit-out", "Private heritage walk guide option"],
-        image: MEDIA.suiteTimberWarm,
+        image: "/images/hotels/brahma-niwas-hotel/room-3.jpg",
       },
     ],
     dining: {
@@ -1282,21 +1395,33 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.udaipurHeritageView,
-        alt: "Udaipur lakes and hills near Brahma Niwas Hotel",
-        caption: "Lakeside panorama · Udaipur",
+        src: "/images/hotels/brahma-niwas-hotel/hero.jpg",
+        alt: "Twilight rooftop infinity pool overlooking Lake Pichola at Brahma Niwas Hotel",
+        caption: "Rooftop infinity pool · Lake Pichola",
         category: "Udaipur",
       },
       {
-        src: MEDIA.boutiqueLobby,
-        alt: "Boutique hotel arrival lounge",
-        caption: "Lobby salon",
+        src: "/images/hotels/brahma-niwas-hotel/story.jpg",
+        alt: "Candlelit lakeside rooftop dining terrace at Brahma Niwas",
+        caption: "Jharokha sunset lake dining",
         category: "Udaipur",
       },
       {
-        src: MEDIA.suiteBalconyView,
-        alt: "Jharokha suite opening to golden hour",
-        caption: "Lake-Breeze Jharokha Suite",
+        src: "/images/hotels/brahma-niwas-hotel/gallery-1.jpg",
+        alt: "Velvet heritage lounge bar with crimson chandelier",
+        caption: "Heritage cocktail salon",
+        category: "Udaipur",
+      },
+      {
+        src: "/images/hotels/brahma-niwas-hotel/gallery-2.jpg",
+        alt: "Botanical block-print heritage guestroom",
+        caption: "Botanical Heritage Room",
+        category: "Udaipur",
+      },
+      {
+        src: "/images/hotels/brahma-niwas-hotel/gallery-3.jpg",
+        alt: "Arched window sitting corner overlooking Udaipur lakes",
+        caption: "Lake-Breeze Jharokha alcove",
         category: "Udaipur",
       },
     ],
@@ -1319,8 +1444,8 @@ export const HOTELS: Hotel[] = [
     name: "Rajasthali Resort & Spa",
     tagline: "Royal tented luxury, sandstone courtyards, and grand weddings along Jaipur's Aravalli ridge.",
     shortHighlight: "Luxury tented villas, palace suites & grand Aravalli wedding lawns.",
-    heroImage: MEDIA.jaipurFort,
-    storyImage: MEDIA.marblePalaceGardens,
+    heroImage: "/images/hotels/rajasthali-resort-and-spa/hero.jpg",
+    storyImage: "/images/hotels/rajasthali-resort-and-spa/story.jpg",
     storyHeadline: "Where royal desert grace",
     storyHeadlineAccent: "meets the Aravallis.",
     storyParagraphs: [
@@ -1328,8 +1453,8 @@ export const HOTELS: Hotel[] = [
       "Choose between palatial sandstone rooms and canopy-draped Royal Tented Villas with sunken garden baths, framed by grand wedding lawns and candlelit Mughal-inspired courtyards.",
     ],
     address: "Kukas Aravalli Corridor, Delhi–Jaipur Highway, Jaipur, Rajasthan 302028",
-    phone: "+91 70880 17026",
-    email: "rajasthali@choice2stayhotels.com",
+    phone: PRIMARY_PHONE,
+    email: EMAIL,
     checkIn: "2:00 PM",
     checkOut: "11:00 AM",
     startingTariff: "₹16,500 / night",
@@ -1360,7 +1485,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Warm sandstone arches, carved teak furniture, and private balconies catching soft morning light over the Kukas ridges.",
         highlights: ["Sandstone veranda balcony", "Hand-knotted Jaipur rugs", "Deep marble vanity"],
-        image: MEDIA.suiteEstateInterior,
+        image: "/images/hotels/rajasthali-resort-and-spa/room-1.jpg",
       },
       {
         id: "rajasthali-royal-tent",
@@ -1374,7 +1499,7 @@ export const HOTELS: Hotel[] = [
         description:
           "Double-canopied royal desert tent featuring flowing handloom drapes, sunken garden soaking tub, and secluded veranda.",
         highlights: ["Private garden courtyard", "Sunken marble soaking bath", "Royal shikar-tent aesthetic"],
-        image: MEDIA.tropicalVillaPool,
+        image: "/images/hotels/rajasthali-resort-and-spa/room-2.jpg",
       },
       {
         id: "rajasthali-sovereign-villa",
@@ -1388,7 +1513,7 @@ export const HOTELS: Hotel[] = [
         description:
           "A serene royal retreat boasting an enclosed courtyard plunge pool, outdoor gazebo dining, and private butler coordination.",
         highlights: ["Private plunge pool deck", "Outdoor dining chhatri", "Dedicated concierge care"],
-        image: MEDIA.grandCelebrationLawn,
+        image: "/images/hotels/rajasthali-resort-and-spa/room-3.jpg",
       },
     ],
     dining: {
@@ -1407,27 +1532,45 @@ export const HOTELS: Hotel[] = [
     },
     gallery: [
       {
-        src: MEDIA.jaipurFort,
-        alt: "Aravalli hills near Kukas, Jaipur",
-        caption: "Aravalli heritage setting · Kukas - Jaipur",
+        src: "/images/hotels/rajasthali-resort-and-spa/hero.jpg",
+        alt: "Rajasthali Resort & Spa illuminated palace facade and carriage arrival at dusk",
+        caption: "Aravalli twilight palace · Kukas",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.marblePalaceGardens,
-        alt: "Symmetrical royal gardens at Rajasthali Resort & Spa",
-        caption: "Royal garden courtyard",
+        src: "/images/hotels/rajasthali-resort-and-spa/story.jpg",
+        alt: "Courtyard reflection pool framed by pink sandstone pavilions",
+        caption: "Mirror courtyard pool",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.grandCelebrationLawn,
-        alt: "Evening wedding banquet lawn setup",
-        caption: "Ceremonial banquet lawn",
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-1.jpg",
+        alt: "Aerial panorama of palace estate, lawns, and royal tented village",
+        caption: "Expansive wedding estate & lawns",
         category: "Kukas - Jaipur",
       },
       {
-        src: MEDIA.spaBotanicalStones,
-        alt: "Saffron & herbal spa sanctuary",
-        caption: "Saffron wellness pavilion",
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-2.jpg",
+        alt: "Sunlit pool pavilion framed by Aravalli greenery",
+        caption: "Aravalli hillside pool pavilion",
+        category: "Kukas - Jaipur",
+      },
+      {
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-3.jpg",
+        alt: "Royal velvet sitting salon inside crimson tent villa",
+        caption: "Velvet tent parlor",
+        category: "Kukas - Jaipur",
+      },
+      {
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-4.jpg",
+        alt: "Scalloped Rajasthan arch suite with gilded chaise lounge",
+        caption: "Sheesh Heritage Salon",
+        category: "Kukas - Jaipur",
+      },
+      {
+        src: "/images/hotels/rajasthali-resort-and-spa/gallery-5.jpg",
+        alt: "Pavitra Wellness Spa entrance pavilion at twilight",
+        caption: "Pavitra Ayurvedic Wellness Spa",
         category: "Kukas - Jaipur",
       },
     ],
@@ -1460,16 +1603,16 @@ export function getAllGalleryPhotos(): GalleryPhoto[] {
 
   for (const loc of ACTIVE_LOCATIONS) {
     for (const item of loc.gallery) {
-      if (!seen.has(`${item.src}-${item.caption}`)) {
-        seen.add(`${item.src}-${item.caption}`);
+      if (!seen.has(item.src)) {
+        seen.add(item.src);
         combined.push(item);
       }
     }
   }
   for (const hotel of HOTELS) {
     for (const item of hotel.gallery) {
-      if (!seen.has(`${item.src}-${item.caption}`)) {
-        seen.add(`${item.src}-${item.caption}`);
+      if (!seen.has(item.src)) {
+        seen.add(item.src);
         combined.push(item);
       }
     }

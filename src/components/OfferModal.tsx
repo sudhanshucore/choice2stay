@@ -5,6 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import {
+  buildWhatsAppHref,
+  EMAIL,
+  PRIMARY_PHONE,
+  PRIMARY_PHONE_TEL,
+} from "@/config/contact";
 import { MEDIA } from "@/data/media";
 
 const SESSION_KEY = "choice2stay_offer_seen_v1";
@@ -109,11 +115,18 @@ export function OfferModal() {
                 Enjoy complimentary breakfast mornings, curated dining credits, and extended checkout privileges across our 11 sanctuaries in Jim Corbett, Udaipur, Kukas - Jaipur, Rishikesh, Kasauli, Kasol, and Noida.
               </p>
 
-              <div className="mt-5 border-l-2 border-[#A68966] bg-[#F2EDE4] px-4 py-3 text-xs tracking-[0.08em] text-[#1A1A1A]">
-                <span className="font-medium">Festive &amp; Long-Stay Privileges</span> — Open for direct enquiries
+              <div className="mt-5 border-l-2 border-[#A68966] bg-[#F2EDE4] px-4 py-3 text-xs tracking-[0.06em] text-[#1A1A1A]">
+                <span className="font-medium">Festive &amp; Long-Stay Privileges</span> — Direct desk:{" "}
+                <a href={`tel:${PRIMARY_PHONE_TEL}`} className="underline underline-offset-4 hover:text-[#A68966]">
+                  {PRIMARY_PHONE}
+                </a>{" "}
+                &middot;{" "}
+                <a href={`mailto:${EMAIL}`} className="break-all underline underline-offset-4 hover:text-[#A68966]">
+                  {EMAIL}
+                </a>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/booking?offer=seasonal"
                   onClick={() => setIsOpen(false)}
@@ -121,6 +134,14 @@ export function OfferModal() {
                 >
                   ENQUIRE ABOUT OFFERS <span aria-hidden="true">↗</span>
                 </Link>
+                <a
+                  href={buildWhatsAppHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 border border-[rgba(26,26,26,0.22)] px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#1A1A1A] transition-colors hover:border-[#A68966] hover:text-[#A68966]"
+                >
+                  WHATSAPP ↗
+                </a>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
